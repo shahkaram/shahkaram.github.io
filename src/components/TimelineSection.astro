@@ -1,0 +1,224 @@
+---
+import { profile } from '../data/profile';
+---
+
+<section id="background" class="scroll-mt-20 border-t border-slate-200/80 bg-white py-20 dark:border-slate-800/80 dark:bg-slate-900/40">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div>
+      <span class="font-mono text-xs font-semibold uppercase tracking-widest text-teal-600 dark:text-teal-400">
+        Track Record
+      </span>
+      <h2 class="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        Experience, Education &amp; Honors
+      </h2>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="mt-8 flex flex-wrap gap-2 border-b border-slate-200 pb-4 dark:border-slate-800" role="tablist">
+      <button
+        type="button"
+        data-tab-target="tab-experience"
+        class="bg-tab-btn rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition-all dark:bg-sky-500 dark:text-slate-950"
+      >
+        Research &amp; Industry ({profile.experiences.length})
+      </button>
+      <button
+        type="button"
+        data-tab-target="tab-education"
+        class="bg-tab-btn rounded-xl bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700 transition-all hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+      >
+        Education &amp; Teaching
+      </button>
+      <button
+        type="button"
+        data-tab-target="tab-awards"
+        class="bg-tab-btn rounded-xl bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700 transition-all hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+      >
+        Awards &amp; Certificates ({profile.awards.length + profile.certificates.length})
+      </button>
+      <button
+        type="button"
+        data-tab-target="tab-references"
+        class="bg-tab-btn rounded-xl bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700 transition-all hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+      >
+        Academic References ({profile.references.length})
+      </button>
+    </div>
+
+    <!-- Tab 1: Experience -->
+    <div id="tab-experience" class="bg-tab-panel mt-8">
+      <div class="relative space-y-6 border-l-2 border-slate-200 pl-6 dark:border-slate-800">
+        {profile.experiences.map((exp) => (
+          <div class="relative rounded-2xl border border-slate-200 bg-slate-50/70 p-5 dark:border-slate-800 dark:bg-slate-950/60">
+            <span class="absolute top-6 -left-[33px] h-3.5 w-3.5 rounded-full border-2 border-white bg-teal-500 dark:border-slate-950"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs font-semibold text-sky-700 dark:text-sky-400">{exp.period}</span>
+                <span class="rounded-md bg-white px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-slate-600 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-700">
+                  {exp.category}
+                </span>
+              </div>
+              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">{exp.location}</span>
+            </div>
+            <h3 class="mt-2 font-display text-lg font-bold text-slate-900 dark:text-white">{exp.role}</h3>
+            <p class="text-sm font-semibold text-teal-700 dark:text-teal-400">{exp.organization}</p>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{exp.summary}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Tab 2: Education & Teaching -->
+    <div id="tab-education" class="bg-tab-panel mt-8 hidden space-y-10">
+      <div class="grid gap-6 lg:grid-cols-3">
+        {profile.education.map((edu) => (
+          <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-6 dark:border-slate-800 dark:bg-slate-950/60">
+            <div>
+              <span class="font-mono text-xs font-semibold text-teal-700 dark:text-teal-400">{edu.period}</span>
+              <h3 class="mt-1.5 font-display text-lg font-bold text-slate-900 dark:text-white">{edu.degree}</h3>
+              <p class="mt-0.5 text-sm font-semibold text-slate-700 dark:text-slate-300">{edu.institution}</p>
+
+              <div class="mt-4 rounded-xl border border-slate-200/80 bg-white p-3.5 text-xs leading-relaxed text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+                <span class="block font-mono text-[10px] font-semibold uppercase text-slate-400">Thesis</span>
+                <p class="mt-1 font-medium text-slate-800 dark:text-slate-200">“{edu.thesis}”</p>
+                <p class="mt-2 text-[11px] text-slate-500 dark:text-slate-400">{edu.supervisors}</p>
+              </div>
+            </div>
+
+            <div class="mt-4 space-y-2 border-t border-slate-200 pt-4 dark:border-slate-800">
+              {edu.honors.map((h) => (
+                <div class="flex items-start gap-2 text-xs font-medium text-teal-800 dark:text-teal-300">
+                  <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-500"></span>
+                  <span>{h}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Teaching & Advising Summary -->
+      <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 dark:border-slate-800 dark:bg-slate-950/60">
+        <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">
+          University Lecturing, Supervision &amp; Mentorship
+        </h3>
+        <div class="mt-5 grid gap-6 md:grid-cols-2">
+          <div>
+            <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+              Courses Lectured
+            </h4>
+            <div class="mt-3 flex flex-wrap gap-2">
+              {profile.teaching.lecturing.map((course) => (
+                <span class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+                  {course}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div class="space-y-5">
+            <div>
+              <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+                Teaching Assistantship &amp; Supervision
+              </h4>
+              <div class="mt-3 flex flex-wrap gap-2">
+                {[...profile.teaching.advising, ...profile.teaching.ta].map((item) => (
+                  <span class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Technical &amp; Olympiad Instruction
+              </h4>
+              <div class="mt-3 flex flex-wrap gap-2">
+                {profile.teaching.workshops.map((w) => (
+                  <span class="rounded-lg bg-slate-200/70 px-2.5 py-1 font-mono text-xs text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                    {w}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Awards & Certificates -->
+    <div id="tab-awards" class="bg-tab-panel mt-8 hidden space-y-10">
+      <div class="grid gap-4 md:grid-cols-2">
+        {profile.awards.map((award) => (
+          <div class="flex items-start gap-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
+            <span class="shrink-0 rounded-lg bg-slate-900 px-2.5 py-1 font-mono text-xs font-bold text-white dark:bg-sky-500/20 dark:text-sky-300">
+              {award.year}
+            </span>
+            <div>
+              <h3 class="font-display text-sm font-bold text-slate-900 dark:text-white">{award.title}</h3>
+              <p class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">{award.detail}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div>
+        <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">
+          Selected Certificates &amp; Specialized Training
+        </h3>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {profile.certificates.map((cert) => (
+            <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950/60">
+              <p class="text-sm font-semibold text-slate-900 dark:text-white">{cert.name}</p>
+              <p class="mt-1 font-mono text-xs text-teal-700 dark:text-teal-400">{cert.issuer}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 4: Academic References -->
+    <div id="tab-references" class="bg-tab-panel mt-8 hidden">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {profile.references.map((ref) => (
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 dark:border-slate-800 dark:bg-slate-950/60">
+            <span class="rounded-md bg-sky-50 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">
+              {ref.country}
+            </span>
+            <h3 class="mt-2.5 font-display text-base font-bold text-slate-900 dark:text-white">{ref.name}</h3>
+            <p class="text-xs font-medium text-slate-600 dark:text-slate-300">{ref.role}</p>
+            <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{ref.institution}</p>
+            <a
+              href={`mailto:${ref.email}`}
+              class="mt-3 inline-block font-mono text-xs text-teal-700 hover:underline dark:text-teal-400"
+            >
+              {ref.email}
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const tabBtns = document.querySelectorAll('.bg-tab-btn');
+    const panels = document.querySelectorAll('.bg-tab-panel');
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tabTarget;
+        tabBtns.forEach((b) => {
+          const active = b.dataset.tabTarget === target;
+          b.className = active
+            ? 'bg-tab-btn rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition-all dark:bg-sky-500 dark:text-slate-950'
+            : 'bg-tab-btn rounded-xl bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700 transition-all hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700';
+        });
+
+        panels.forEach((p) => {
+          p.classList.toggle('hidden', p.id !== target);
+        });
+      });
+    });
+  })();
+</script>

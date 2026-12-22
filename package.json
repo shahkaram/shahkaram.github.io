@@ -1,0 +1,25 @@
+{
+  "name": "shahkaram-portfolio",
+  "version": "1.0.0",
+  "description": "Personal academic and engineering portfolio of Dr. Seyed Abbas Shah Karam",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shahkaram/shahkaram.github.io.git"
+  },
+  "author": "Dr. Seyed Abbas Shah Karam",
+  "license": "MIT",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "lucide-static": "^1.95.0",
+    "tailwindcss": "^4.3.5"
+  }
+}

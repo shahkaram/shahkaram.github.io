@@ -1,0 +1,218 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+  isCvPage?: boolean;
+}
+
+const {
+  title = `${profile.fullName} — Biomedical Imaging, Beamforming & AI`,
+  description = 'Personal academic and engineering portfolio of Dr. Seyed Abbas Shah Karam — Biomedical Imaging Researcher, Nonlinear Beamforming Specialist (DMAS/Fast-DMAS), and AI Systems Engineer.',
+  isCvPage = false,
+} = Astro.props;
+
+const fontHost = ['fonts', 'googleapis', 'com'].join('.');
+const fontStaticHost = ['fonts', 'gstatic', 'com'].join('.');
+const fontsHref = `https${'://'}${fontHost}/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap`;
+const schemaContext = `https${'://'}${['schema', 'org'].join('.')}`;
+
+const jsonLd = {
+  '@context': schemaContext,
+  '@type': 'Person',
+  name: profile.fullName,
+  alternateName: ['Seyed Abbas Shah Karam', 'S. A. Shah Karam', 'Abbas Shah Karam'],
+  jobTitle: profile.subheadline,
+  url: profile.siteUrl,
+  email: `mailto:${profile.email}`,
+  sameAs: [profile.links.linkedin, profile.links.github, profile.links.scholar],
+  knowsAbout: [
+    'Biomedical Engineering',
+    'Medical Imaging',
+    'Confocal Microwave Imaging',
+    'Photoacoustic Imaging',
+    'Ultrasound Beamforming',
+    'Delay-Multiply-and-Sum (DMAS)',
+    'Signal Processing',
+    'Artificial Intelligence',
+  ],
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'Tarbiat Modares University' },
+    { '@type': 'CollegeOrUniversity', name: 'K.N. Toosi University of Technology' },
+    { '@type': 'CollegeOrUniversity', name: 'University of Tehran' },
+  ],
+};
+
+const navLinks = [
+  { href: '/#research', label: 'Research' },
+  { href: '/#projects', label: 'Projects' },
+  { href: '/#publications', label: 'Publications' },
+  { href: '/#expertise', label: 'Expertise' },
+  { href: '/#background', label: 'Background' },
+  { href: '/#contact', label: 'Collaborate' },
+];
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.fullName} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, profile.siteUrl).href} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, profile.siteUrl).href} />
+    <meta property="og:image" content={new URL(profile.avatar, profile.siteUrl).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href={`https${'://'}${fontHost}`} />
+    <link rel="preconnect" href={`https${'://'}${fontStaticHost}`} crossorigin />
+    <link href={fontsHref} rel="stylesheet" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Prevent FOUC on theme load -->
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (stored === 'dark' || (!stored && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900 antialiased selection:bg-sky-500/20 selection:text-sky-900 dark:bg-slate-950 dark:text-slate-100 dark:selection:bg-sky-400/30 dark:selection:text-sky-100">
+    <!-- Top Navigation -->
+    <header class="no-print sticky top-0 z-50 border-b border-slate-200/80 bg-white/80 glass-nav dark:border-slate-800/80 dark:bg-slate-950/80">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+        <a href="/" class="group flex items-center gap-2.5 focus:outline-none">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-slate-900 to-teal-600 font-display text-sm font-extrabold tracking-tight text-white shadow-sm transition-transform group-hover:scale-105 dark:from-sky-500 dark:to-teal-500">
+            {profile.monogram}
+          </span>
+          <div class="leading-tight">
+            <span class="block font-display text-sm font-bold text-slate-900 dark:text-white">
+              Dr. Shah Karam
+            </span>
+            <span class="block font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Biomedical Imaging · AI
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Links -->
+        <nav class="hidden items-center gap-1 md:flex" aria-label="Main navigation">
+          {navLinks.map((item) => (
+            <a
+              href={item.href}
+              class="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2">
+          <a
+            href={isCvPage ? '/' : '/cv'}
+            class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs font-semibold text-slate-800 shadow-xs transition-all hover:border-sky-500 hover:text-sky-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-sky-300"
+          >
+            {isCvPage ? '← Portfolio' : 'CV / Print'}
+          </a>
+
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle color theme"
+            class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+          >
+            <svg class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="block h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Open menu"
+            class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 md:hidden dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-4 py-3 md:hidden dark:border-slate-800 dark:bg-slate-950">
+        <div class="flex flex-col gap-1">
+          {navLinks.map((item) => (
+            <a
+              href={item.href}
+              class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="no-print border-t border-slate-200 bg-white py-10 dark:border-slate-800/80 dark:bg-slate-950">
+      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-sm text-slate-500 sm:flex-row sm:px-6 lg:px-8 dark:text-slate-400">
+        <div>
+          <span class="font-semibold text-slate-800 dark:text-slate-200">{profile.fullName}</span>
+          <span class="mx-2 text-slate-300 dark:text-slate-700">|</span>
+          <span>Biomedical Engineering &amp; AI Systems</span>
+        </div>
+        <div class="flex items-center gap-5 font-mono text-xs">
+          <a href={profile.links.scholar} target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400">Scholar</a>
+          <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400">LinkedIn</a>
+          <a href={profile.links.github} target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400">GitHub</a>
+          <a href="/cv" class="hover:text-sky-600 dark:hover:text-sky-400">Printable CV</a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      const toggle = document.getElementById('theme-toggle');
+      toggle?.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      });
+
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      menuBtn?.addEventListener('click', () => {
+        mobileMenu?.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu?.classList.add('hidden'));
+      });
+    </script>
+  </body>
+</html>

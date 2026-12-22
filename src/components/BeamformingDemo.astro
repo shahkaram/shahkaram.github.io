@@ -1,0 +1,308 @@
+---
+// Interactive scientific visualization illustrating conventional DAS vs. Fast / Double-Stage DMAS beamforming
+---
+
+<div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-900/90">
+  <!-- Header bar -->
+  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50/90 px-5 py-3.5 dark:border-slate-800 dark:bg-slate-950/60">
+    <div>
+      <div class="flex items-center gap-2">
+        <span class="inline-flex h-2 w-2 rounded-full bg-teal-500"></span>
+        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+          Interactive Beamforming Proof-of-Concept
+        </span>
+      </div>
+      <h3 class="mt-0.5 font-display text-base font-bold text-slate-900 dark:text-white">
+        Conventional DAS vs. Fast / Double-Stage DMAS Contrast Enhancement
+      </h3>
+    </div>
+
+    <!-- Modality Switcher -->
+    <div class="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 text-xs font-medium dark:border-slate-700 dark:bg-slate-900" role="tablist">
+      <button
+        type="button"
+        data-modality="microwave"
+        class="modality-btn rounded-md bg-slate-900 px-3 py-1.5 text-white transition-colors dark:bg-sky-500 dark:text-slate-950"
+      >
+        Breast Microwave
+      </button>
+      <button
+        type="button"
+        data-modality="photoacoustic"
+        class="modality-btn rounded-md px-3 py-1.5 text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+      >
+        Photoacoustic / US
+      </button>
+    </div>
+  </div>
+
+  <!-- Main visual stage -->
+  <div class="grid gap-6 p-5 lg:grid-cols-12 lg:items-center">
+    <!-- Interactive Comparison Viewport -->
+    <div class="lg:col-span-7">
+      <div
+        id="bf-stage"
+        class="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-slate-800 bg-slate-950 select-none"
+      >
+        <!-- Left Canvas: Conventional DAS (noisy / high sidelobes) -->
+        <canvas id="canvas-das" class="absolute inset-0 h-full w-full"></canvas>
+
+        <!-- Right Overlay Container clipped by slider: Fast / Double-Stage DMAS -->
+        <div
+          id="dmas-clip"
+          class="absolute inset-0 overflow-hidden"
+          style="clip-path: inset(0 0 0 50%);"
+        >
+          <canvas id="canvas-dmas" class="absolute inset-0 h-full w-full"></canvas>
+        </div>
+
+        <!-- Divider handle -->
+        <div
+          id="bf-divider"
+          class="pointer-events-none absolute inset-y-0 z-20 w-0.5 bg-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.9)]"
+          style="left: 50%;"
+        >
+          <div class="absolute top-1/2 left-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-sky-300 bg-slate-950/90 text-sky-300 shadow-lg">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M8 7l-5 5 5 5M16 7l5 5-5 5"></path>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Labels -->
+        <div class="pointer-events-none absolute top-3 left-3 z-10 rounded-md border border-amber-400/30 bg-slate-950/80 px-2.5 py-1 font-mono text-[11px] font-semibold text-amber-300 backdrop-blur-xs">
+          Conventional DAS (High Clutter)
+        </div>
+        <div class="pointer-events-none absolute top-3 right-3 z-10 rounded-md border border-teal-400/40 bg-slate-950/80 px-2.5 py-1 font-mono text-[11px] font-semibold text-teal-300 backdrop-blur-xs">
+          Fast / 2-Stage DMAS
+        </div>
+
+        <!-- Accessible range overlay -->
+        <input
+          id="bf-slider"
+          type="range"
+          min="5"
+          max="95"
+          value="50"
+          aria-label="Compare Conventional DAS and DMAS Beamforming"
+          class="absolute inset-0 z-30 h-full w-full cursor-ew-resize opacity-0"
+        />
+      </div>
+
+      <div class="mt-2.5 flex items-center justify-between font-mono text-[11px] text-slate-500 dark:text-slate-400">
+        <span>← Drag slider to inspect clutter suppression &amp; mainlobe narrowing</span>
+        <span id="bf-scale-label">Simulated Phantom · 120×75 mm</span>
+      </div>
+    </div>
+
+    <!-- Live Algorithmic Metrics & Explanation -->
+    <div class="space-y-4 lg:col-span-5">
+      <p id="bf-desc" class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+        In breast confocal microwave imaging, dense fibroglandular clutter and sidelobes mask small lesions under standard Delay-and-Sum (DAS). By reformulating Delay-Multiply-and-Sum (DMAS) algebraically, computational complexity drops from <code class="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs text-slate-800 dark:bg-slate-800 dark:text-sky-300">O(N²)</code> to <code class="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs text-slate-800 dark:bg-slate-800 dark:text-sky-300">O(N)</code> while sharply isolating the target response.
+      </p>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/70">
+          <span class="block font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Clutter Suppression (SCR)
+          </span>
+          <span id="metric-scr" class="mt-1 block font-mono text-lg font-bold text-teal-600 dark:text-teal-400">
+            +11.4 dB
+          </span>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/70">
+          <span class="block font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Complexity Reduction
+          </span>
+          <span id="metric-comp" class="mt-1 block font-mono text-lg font-bold text-sky-600 dark:text-sky-400">
+            O(N²) → O(N)
+          </span>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-sky-200/70 bg-sky-50/70 p-3.5 text-xs leading-relaxed text-slate-700 dark:border-sky-900/60 dark:bg-sky-950/30 dark:text-slate-300">
+        <span class="font-semibold text-sky-900 dark:text-sky-300">Published Foundation:</span>
+        <span id="bf-ref"> IEEE AWPL (2020), Elsevier Measurement (2021) &amp; BSPC (2022).</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const canvasDas = document.getElementById('canvas-das');
+    const canvasDmas = document.getElementById('canvas-dmas');
+    const slider = document.getElementById('bf-slider');
+    const clip = document.getElementById('dmas-clip');
+    const divider = document.getElementById('bf-divider');
+    const metricScr = document.getElementById('metric-scr');
+    const metricComp = document.getElementById('metric-comp');
+    const descEl = document.getElementById('bf-desc');
+    const refEl = document.getElementById('bf-ref');
+    const scaleEl = document.getElementById('bf-scale-label');
+    const buttons = document.querySelectorAll('.modality-btn');
+
+    if (!canvasDas || !canvasDmas || !slider) return;
+
+    let currentModality = 'microwave';
+
+    function colorMap(val, isThermal) {
+      const v = Math.max(0, Math.min(1, val));
+      if (isThermal) {
+        // Scientific Viridis/Inferno-inspired high-contrast palette
+        const r = Math.round(255 * Math.min(1, Math.pow(v, 0.75) * 1.35));
+        const g = Math.round(255 * Math.pow(v, 1.55) * 0.95);
+        const b = Math.round(255 * (0.18 + 0.55 * Math.sin(v * Math.PI) * (1 - v * 0.55)));
+        return [r, g, b];
+      } else {
+        // Teal / Cyan / White ultrasound & photoacoustic colormap
+        const r = Math.round(255 * Math.pow(v, 2.2));
+        const g = Math.round(255 * Math.min(1, Math.pow(v, 0.9) * 1.05));
+        const b = Math.round(255 * Math.min(1, 0.14 + Math.pow(v, 0.7) * 0.95));
+        return [r, g, b];
+      }
+    }
+
+    function renderPhantom(modality) {
+      const w = 320;
+      const h = 200;
+      canvasDas.width = w;
+      canvasDas.height = h;
+      canvasDmas.width = w;
+      canvasDmas.height = h;
+
+      const ctxDas = canvasDas.getContext('2d');
+      const ctxDmas = canvasDmas.getContext('2d');
+      const imgDas = ctxDas.createImageData(w, h);
+      const imgDmas = ctxDmas.createImageData(w, h);
+
+      const isMicrowave = modality === 'microwave';
+
+      // Target definitions (normalized 0..1 coordinates)
+      const targets = isMicrowave
+        ? [
+            { x: 0.56, y: 0.44, r: 0.055, amp: 1.0 },
+            { x: 0.36, y: 0.62, r: 0.032, amp: 0.55 },
+          ]
+        : [
+            { x: 0.34, y: 0.38, r: 0.028, amp: 0.95 },
+            { x: 0.54, y: 0.50, r: 0.036, amp: 1.0 },
+            { x: 0.68, y: 0.36, r: 0.024, amp: 0.85 },
+            { x: 0.48, y: 0.70, r: 0.026, amp: 0.8 },
+          ];
+
+      for (let py = 0; py < h; py++) {
+        for (let px = 0; px < w; px++) {
+          const nx = px / w;
+          const ny = py / h;
+
+          // Subtle background anatomical contour (breast phantom ellipse or tissue region)
+          const dxC = (nx - 0.5) / 0.40;
+          const dyC = (ny - 0.52) / 0.42;
+          const insideRegion = dxC * dxC + dyC * dyC;
+
+          let dasVal = 0.04;
+          let dmasVal = 0.02;
+
+          if (isMicrowave) {
+            // Simulated glandular clutter + sidelobe rings in DAS
+            const clutter =
+              0.24 * Math.exp(-Math.pow((nx - 0.46) / 0.22, 2) - Math.pow((ny - 0.50) / 0.20, 2)) +
+              0.16 * Math.sin(nx * 29 + ny * 17) * Math.cos(nx * 13 - ny * 23) * Math.exp(-insideRegion * 1.1) +
+              0.11 * Math.cos(Math.hypot(nx - 0.56, ny - 0.44) * 48) * Math.exp(-Math.hypot(nx - 0.56, ny - 0.44) * 3.2);
+            dasVal += Math.max(0, clutter) * (insideRegion < 1.3 ? 1 : 0.25);
+
+            // Skin boundary reflection ring
+            if (insideRegion > 0.85 && insideRegion < 1.06) {
+              dasVal += 0.22 * Math.exp(-Math.pow((insideRegion - 0.96) / 0.06, 2));
+              dmasVal += 0.07 * Math.exp(-Math.pow((insideRegion - 0.96) / 0.04, 2));
+            }
+          } else {
+            // Ultrasound/PA speckle & lateral sidelobes
+            const speckle =
+              0.19 * Math.abs(Math.sin(nx * 47 + Math.cos(ny * 35) * 2.1)) +
+              0.14 * Math.cos((nx - 0.54) * 58) * Math.exp(-Math.abs(ny - 0.5) * 6);
+            dasVal += Math.max(0, speckle);
+          }
+
+          for (const t of targets) {
+            const d = Math.hypot((nx - t.x) * 1.6, ny - t.y);
+            // Wider PSF for DAS
+            dasVal += t.amp * 0.72 * Math.exp(-(d * d) / (2 * Math.pow(t.r * 2.4, 2)));
+            // Narrower, high-contrast PSF for DMAS
+            dmasVal += t.amp * 1.05 * Math.exp(-(d * d) / (2 * Math.pow(t.r * 0.95, 2)));
+          }
+
+          // Very mild realistic background floor in DMAS
+          dmasVal += 0.03 * Math.max(0, Math.sin(nx * 23) * Math.cos(ny * 19)) * (insideRegion < 1.1 ? 1 : 0.2);
+
+          const [r1, g1, b1] = colorMap(dasVal, isMicrowave);
+          const [r2, g2, b2] = colorMap(dmasVal, isMicrowave);
+          const idx = (py * w + px) * 4;
+
+          imgDas.data[idx] = r1;
+          imgDas.data[idx + 1] = g1;
+          imgDas.data[idx + 2] = b1;
+          imgDas.data[idx + 3] = 255;
+
+          imgDmas.data[idx] = r2;
+          imgDmas.data[idx + 1] = g2;
+          imgDmas.data[idx + 2] = b2;
+          imgDmas.data[idx + 3] = 255;
+        }
+      }
+
+      ctxDas.putImageData(imgDas, 0, 0);
+      ctxDmas.putImageData(imgDmas, 0, 0);
+
+      // Subtle crosshair overlay on DMAS primary target
+      ctxDmas.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+      ctxDmas.lineWidth = 1;
+      const t0 = targets[0];
+      const cx = t0.x * w;
+      const cy = t0.y * h;
+      ctxDmas.beginPath();
+      ctxDmas.arc(cx, cy, 16, 0, Math.PI * 2);
+      ctxDmas.stroke();
+    }
+
+    function updateSplit(val) {
+      clip.style.clipPath = `inset(0 0 0 ${val}%)`;
+      divider.style.left = `${val}%`;
+    }
+
+    slider.addEventListener('input', (e) => updateSplit(e.target.value));
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentModality = btn.dataset.modality;
+        buttons.forEach((b) => {
+          const active = b.dataset.modality === currentModality;
+          b.className = active
+            ? 'modality-btn rounded-md bg-slate-900 px-3 py-1.5 text-white transition-colors dark:bg-sky-500 dark:text-slate-950'
+            : 'modality-btn rounded-md px-3 py-1.5 text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-300 dark:hover:text-white';
+        });
+
+        if (currentModality === 'microwave') {
+          metricScr.textContent = '+11.4 dB';
+          metricComp.textContent = 'O(N²) → O(N)';
+          scaleEl.textContent = 'Simulated Breast Phantom · 120×75 mm';
+          refEl.textContent = ' IEEE AWPL (2020), Elsevier Measurement (2021) & BSPC (2022).';
+          descEl.innerHTML =
+            'In breast confocal microwave imaging, dense fibroglandular clutter and sidelobes mask small lesions under standard Delay-and-Sum (DAS). By reformulating Delay-Multiply-and-Sum (DMAS) algebraically, computational complexity drops from <code class="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs text-slate-800 dark:bg-slate-800 dark:text-sky-300">O(N²)</code> to <code class="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs text-slate-800 dark:bg-slate-800 dark:text-sky-300">O(N)</code> while sharply isolating the target response.';
+        } else {
+          metricScr.textContent = '+14.8 dB';
+          metricComp.textContent = '3rd-Order Fast';
+          scaleEl.textContent = 'Point-Target Array · Lateral & Axial PSF';
+          refEl.textContent = ' IEEE IUS (2021) & Double-Stage DMAS Photoacoustic Acceleration (OPIRA Lab, 2024).';
+          descEl.innerHTML =
+            'In photoacoustic and ultrasound imaging, high-order and double-stage DMAS formulations dramatically narrow the mainlobe and suppress off-axis artifacts—while our fast algebraic expansions preserve real-time frame rates on clinical hardware.';
+        }
+
+        renderPhantom(currentModality);
+      });
+    });
+
+    renderPhantom(currentModality);
+  })();
+</script>
