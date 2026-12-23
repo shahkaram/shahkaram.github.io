@@ -12,7 +12,7 @@ interface Props {
 
 const { content } = Astro.props;
 const isFa = content.lang === 'fa';
-const cvHref = isFa ? '/fa/cv' : '/cv';
+const cvHref = isFa ? '/fa/cv/' : '/cv/';
 ---
 
 <BaseLayout content={content}>
@@ -115,6 +115,17 @@ const cvHref = isFa ? '/fa/cv' : '/cv';
               <span class="ltr-inline font-mono">{sharedLinks.email}</span>
               <span class="rounded bg-slate-200/70 px-1.5 py-0.5 text-[10px] font-semibold dark:bg-slate-800">{content.hero.copyLabel}</span>
             </button>
+            <span class="text-slate-300 dark:text-slate-700">/</span>
+            <button
+              type="button"
+              id="hero-copy-academic-email"
+              data-email={sharedLinks.academicEmail}
+              data-copied={content.hero.copiedLabel}
+              class="inline-flex items-center gap-1.5 hover:text-teal-600 dark:hover:text-teal-400"
+            >
+              <span class="ltr-inline font-mono">{sharedLinks.academicEmail}</span>
+              <span class="rounded bg-slate-200/70 px-1.5 py-0.5 text-[10px] font-semibold dark:bg-slate-800">{content.hero.copyLabel}</span>
+            </button>
           </div>
         </div>
 
@@ -128,6 +139,8 @@ const cvHref = isFa ? '/fa/cv' : '/cv';
                 width="747"
                 height="1000"
                 loading="eager"
+                fetchpriority="high"
+                decoding="async"
                 class="h-full w-full object-cover object-top"
               />
               <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-transparent p-4">
@@ -319,13 +332,27 @@ const cvHref = isFa ? '/fa/cv' : '/cv';
             </div>
 
             <div class="mt-6 space-y-2 text-xs text-slate-600 dark:text-slate-400">
-              <p>
-                <strong class="text-slate-900 dark:text-white">{content.contact.emailLabel}:</strong>{' '}
-                <span class="ltr-inline font-mono">{sharedLinks.email}</span>
+              <p class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <strong class="text-slate-900 dark:text-white">{content.contact.emailLabel}:</strong>
+                <a href={`mailto:${sharedLinks.email}`} class="ltr-inline font-mono hover:text-sky-600 dark:hover:text-sky-400">
+                  {sharedLinks.email}
+                </a>
+                <span class="text-slate-300 dark:text-slate-700">|</span>
+                <a href={`mailto:${sharedLinks.academicEmail}`} class="ltr-inline font-mono hover:text-sky-600 dark:hover:text-sky-400">
+                  {sharedLinks.academicEmail}
+                </a>
               </p>
-              <p>
-                <strong class="text-slate-900 dark:text-white">{content.contact.phoneLabel}:</strong>{' '}
-                <span class="ltr-inline font-mono">{content.contact.phoneDisplay}</span>
+              <p class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <strong class="text-slate-900 dark:text-white">{content.contact.phoneLabel}:</strong>
+                {content.contact.phones.map((ph, idx) => (
+                  <>
+                    {idx > 0 && <span class="text-slate-300 dark:text-slate-700">|</span>}
+                    <a href={ph.href} class="inline-flex items-center gap-1 hover:text-sky-600 dark:hover:text-sky-400">
+                      <span class="text-[11px] text-slate-500 dark:text-slate-400">{ph.region}:</span>
+                      <span class="ltr-inline font-mono">{ph.number}</span>
+                    </a>
+                  </>
+                ))}
               </p>
               <p>
                 <strong class="text-slate-900 dark:text-white">{content.contact.affiliationLabel}:</strong>{' '}
@@ -430,6 +457,7 @@ const cvHref = isFa ? '/fa/cv' : '/cv';
       }
 
       wireCopy('hero-copy-email');
+      wireCopy('hero-copy-academic-email');
       wireCopy('contact-copy-btn');
 
       const form = document.getElementById('contact-form');

@@ -4,15 +4,15 @@ export const enContent: SiteContent = {
   lang: 'en',
   dir: 'ltr',
   meta: {
-    title: 'Dr. Seyed Abbas Shah Karam — Biomedical Imaging, Algorithms & AI Systems',
+    title: 'Dr. Seyed Abbas Shah Karam — Medical Imaging, Signal Processing & AI',
     description:
-      'Bilingual academic & engineering portfolio of Dr. Seyed Abbas Shah Karam — Assistant Professor of Biomedical Engineering, Senior Software & Algorithm Engineer, and Medical Imaging Researcher (Python, C++, Qt/PySide, MATLAB).',
+      'Official academic & engineering portfolio of Dr. Seyed Abbas Shah Karam — Assistant Professor & Head of Biomedical Engineering, Senior Software & Algorithm Engineer specializing in Medical Imaging, Signal Processing & AI.',
     cvTitle: 'Curriculum Vitae — Dr. Seyed Abbas Shah Karam',
-    cvDescription: 'Academic and engineering Curriculum Vitae of Dr. Seyed Abbas Shah Karam.',
+    cvDescription: 'Academic and engineering Curriculum Vitae of Dr. Seyed Abbas Shah Karam — Medical Imaging, Signal Processing & AI.',
   },
   nav: {
     brandName: 'Dr. Shah Karam',
-    brandSub: 'Biomedical Imaging · AI',
+    brandSub: 'Medical Imaging · Signal Processing · AI',
     research: 'Research',
     projects: 'Projects',
     publications: 'Publications',
@@ -22,8 +22,8 @@ export const enContent: SiteContent = {
     cvButton: 'CV / Print',
     portfolioButton: '← Portfolio',
     switchLangLabel: 'فارسی',
-    switchLangHref: '/fa',
-    switchCvLangHref: '/fa/cv',
+    switchLangHref: '/fa/',
+    switchCvLangHref: '/fa/cv/',
   },
   hero: {
     availability: 'Open to International Research Collaborations, Remote R&D & Advisory',
@@ -251,6 +251,8 @@ export const enContent: SiteContent = {
     title: 'Publications, Book & Patent Application',
     subtitle:
       'Peer-reviewed Q1/Q2 journal articles in IEEE and Elsevier, international conference proceedings, an authored monograph, manuscripts under review, and a medical device patent application.',
+    indexingNote:
+      'Author Indexing Note: Publications and citations may also appear under Seyyed Abbas Shah Karam, Abbas Shah Karam, S. A. Shah Karam, or—for earlier 2015–2017 works—under my former legal surname Seyed Abbas Seyed Shah Karam Fard (SeyedShah KaramFard / KaramFard).',
     scholarBtn: 'Google Scholar Profile',
     searchPlaceholder: 'Filter by keyword, journal, or year...',
     allLabel: 'All',
@@ -841,8 +843,11 @@ export const enContent: SiteContent = {
       },
     ],
     emailLabel: 'Email',
-    phoneLabel: 'Phone (U.S.)',
-    phoneDisplay: sharedLinks.phoneUS,
+    phoneLabel: 'Phone',
+    phones: [
+      { region: 'U.S.', number: sharedLinks.phoneUS, href: 'tel:+15086582171' },
+      { region: 'Iran', number: sharedLinks.phoneIR, href: 'tel:+989125944388' },
+    ],
     affiliationLabel: 'Current Academic Affiliation',
     affiliationDisplay: 'Allameh Helli Higher Education Institute, Chalous, Iran',
     formTitle: 'Send a Direct Message',

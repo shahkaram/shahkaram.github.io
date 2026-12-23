@@ -6,7 +6,8 @@ export const buildUrl = (hostParts: string[], path = '') =>
 export const sharedLinks = {
   siteUrl: buildUrl(['shahkaram', 'github', 'io']),
   email: 'shahkaram.abbas@gmail.com',
-  phoneUS: '+1 508 658 2171',
+  academicEmail: 'seyyedabbasshah@modares.ac.ir',
+  phoneUS: '+1 (508) 658-2171',
   phoneIR: '+98 912 594 4388',
   avatar: '/images/portrait.jpg',
   linkedin: buildUrl(['www', 'linkedin', 'com'], '/in/shahkaram/'),
@@ -159,6 +160,7 @@ export interface SiteContent {
     eyebrow: string;
     title: string;
     subtitle: string;
+    indexingNote?: string;
     scholarBtn: string;
     searchPlaceholder: string;
     allLabel: string;
@@ -218,7 +220,7 @@ export interface SiteContent {
     modes: { title: string; description: string }[];
     emailLabel: string;
     phoneLabel: string;
-    phoneDisplay: string;
+    phones: { region: string; number: string; href: string }[];
     affiliationLabel: string;
     affiliationDisplay: string;
     formTitle: string;

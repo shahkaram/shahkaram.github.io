@@ -46,6 +46,12 @@ const counts: Record<string, number> = {
       </a>
     </div>
 
+    {section.indexingNote && (
+      <p class="mt-5 rounded-xl border border-slate-200/80 bg-slate-100/70 px-4 py-2.5 text-xs leading-relaxed text-slate-600 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400">
+        {section.indexingNote}
+      </p>
+    )}
+
     <!-- Filters & Search -->
     <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div class="flex flex-wrap gap-2" role="tablist">

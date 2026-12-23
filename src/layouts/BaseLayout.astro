@@ -19,42 +19,190 @@ const fontStaticHost = ['fonts', 'gstatic', 'com'].join('.');
 const fontsHref = `https${'://'}${fontHost}/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap`;
 const schemaContext = `https${'://'}${['schema', 'org'].join('.')}`;
 
-const canonicalUrl = new URL(Astro.url.pathname, sharedLinks.siteUrl).href;
-const enAltUrl = new URL(isCvPage ? '/cv' : '/', sharedLinks.siteUrl).href;
-const faAltUrl = new URL(isCvPage ? '/fa/cv' : '/fa', sharedLinks.siteUrl).href;
+const normalizedPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonicalUrl = new URL(normalizedPath, sharedLinks.siteUrl).href;
+const enAltUrl = new URL(isCvPage ? '/cv/' : '/', sharedLinks.siteUrl).href;
+const faAltUrl = new URL(isCvPage ? '/fa/cv/' : '/fa/', sharedLinks.siteUrl).href;
+const buildIsoDate = new Date().toISOString().split('T')[0];
+
+const ogImagePath = isFa ? '/images/og-fa.jpg' : '/images/og-en.jpg';
+const ogImageUrl = new URL(ogImagePath, sharedLinks.siteUrl).href;
+const logoPngUrl = new URL('/android-chrome-512x512.png', sharedLinks.siteUrl).href;
+const portraitUrl = new URL(sharedLinks.avatar, sharedLinks.siteUrl).href;
+const ogImageAlt = isFa
+  ? 'دکتر سید عباس شاه‌کرم — عضو هیئت علمی و مدیر گروه مهندسی پزشکی | تصویربرداری پزشکی، پردازش سیگنال و هوش مصنوعی'
+  : 'Dr. Seyed Abbas Shah Karam — Assistant Professor & Head of Biomedical Engineering | Medical Imaging, Signal Processing & AI';
+
+const personId = `${sharedLinks.siteUrl}/#person`;
+const websiteId = `${sharedLinks.siteUrl}/#website`;
+
+const personAlternateNames = [
+  // English canonical, transliteration & abbreviation variants
+  'Seyed Abbas Shah Karam',
+  'Dr. Seyed Abbas Shah Karam',
+  'Seyyed Abbas Shah Karam',
+  'Dr. Seyyed Abbas Shah Karam',
+  'Seyed Abbas ShahKaram',
+  'Dr. Seyed Abbas ShahKaram',
+  'Seyyed Abbas ShahKaram',
+  'Dr. Seyyed Abbas ShahKaram',
+  'Abbas Shah Karam',
+  'Dr. Abbas Shah Karam',
+  'Abbas ShahKaram',
+  'Dr. Abbas ShahKaram',
+  'Dr. Shah Karam',
+  'Dr. ShahKaram',
+  'Shah Karam',
+  'ShahKaram',
+  'S. A. Shah Karam',
+  'S. A. S. Karam',
+  // Historical English surname variants (2015–2017 publications)
+  'Seyed Abbas Seyed Shah Karam Fard',
+  'Seyyed Abbas Seyyed Shah Karam Fard',
+  'Seyed Abbas SeyedShah KaramFard',
+  'Seyed Shah Karam Fard',
+  'Seyyed Shah Karam Fard',
+  'Shah Karam Fard',
+  'ShahKaramFard',
+  'S. SeyedShah KaramFard',
+  'S. S. KaramFard',
+  'KaramFard',
+  // Persian variants (ZWNJ, space, attached, with/without دکتر & سید)
+  'دکتر سید عباس شاه‌کرم',
+  'دکتر سید عباس شاه کرم',
+  'دکتر سیدعباس شاه‌کرم',
+  'دکتر سیدعباس شاه کرم',
+  'سید عباس شاه‌کرم',
+  'سید عباس شاه کرم',
+  'سیدعباس شاه‌کرم',
+  'سیدعباس شاه کرم',
+  'دکتر عباس شاه‌کرم',
+  'دکتر عباس شاه کرم',
+  'عباس شاه‌کرم',
+  'عباس شاه کرم',
+  'دکتر شاه‌کرم',
+  'دکتر شاه کرم',
+  'شاه‌کرم',
+  'شاه کرم',
+  // Historical Persian legal surname variants
+  'دکتر سید عباس سید شاه‌کرم فرد',
+  'سید عباس سید شاه‌کرم فرد',
+  'سید عباس سید شاه کرم فرد',
+  'سیدعباس سید شاه‌کرم فرد',
+  'سیدعباس سید شاه کرم فرد',
+  'عباس سید شاه‌کرم فرد',
+  'سید شاه‌کرم فرد',
+  'سید شاه کرم فرد',
+  'شاه‌کرم فرد',
+  'شاه کرم فرد',
+];
+
+const metaKeywords = isFa
+  ? 'دکتر سید عباس شاه‌کرم, سید عباس شاه کرم, سیدعباس شاه‌کرم, دکتر عباس شاه‌کرم, دکتر شاه‌کرم, دکتر شاه کرم, عباس شاه‌کرم, سید شاه‌کرم فرد, سید شاه کرم فرد, مهندسی پزشکی, تصویربرداری پزشکی, هوش مصنوعی, Seyed Abbas Shah Karam, Seyyed Abbas Shah Karam'
+  : 'Dr. Seyed Abbas Shah Karam, Seyyed Abbas Shah Karam, Abbas Shah Karam, ShahKaram, Seyed Shah Karam Fard, SeyedShah KaramFard, Biomedical Engineering, Medical Imaging, Confocal Microwave Imaging, Photoacoustic Imaging, DMAS Beamforming, AI, دکتر سید عباس شاه‌کرم';
 
 const jsonLd = {
   '@context': schemaContext,
-  '@type': 'Person',
-  name: 'Dr. Seyed Abbas Shah Karam',
-  alternateName: ['Seyed Abbas Shah Karam', 'دکتر سید عباس شاه کرم', 'S. A. Shah Karam'],
-  jobTitle: 'Assistant Professor & Head of Biomedical Engineering Department; Senior Software & Algorithm Engineer',
-  url: sharedLinks.siteUrl,
-  email: `mailto:${sharedLinks.email}`,
-  image: new URL(sharedLinks.avatar, sharedLinks.siteUrl).href,
-  sameAs: [sharedLinks.linkedin, sharedLinks.github, sharedLinks.scholar],
-  worksFor: [
-    { '@type': 'CollegeOrUniversity', name: 'Allameh Helli Higher Education Institute, Chalous' },
-    { '@type': 'Organization', name: 'Sepehr Payesh' },
-  ],
-  knowsAbout: [
-    'Biomedical Engineering',
-    'Medical Imaging',
-    'Confocal Microwave Imaging',
-    'Photoacoustic Imaging',
-    'Medical Thermal Imaging',
-    'Delay-Multiply-and-Sum (DMAS)',
-    'Signal Processing',
-    'Artificial Intelligence',
-    'Python',
-    'C++',
-    'Qt / PySide',
-    'MATLAB',
-  ],
-  alumniOf: [
-    { '@type': 'CollegeOrUniversity', name: 'Tarbiat Modares University' },
-    { '@type': 'CollegeOrUniversity', name: 'K. N. Toosi University of Technology' },
-    { '@type': 'CollegeOrUniversity', name: 'University of Tehran' },
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: 'Dr. Seyed Abbas Shah Karam',
+      honorificPrefix: 'Dr.',
+      givenName: 'Seyed Abbas',
+      familyName: 'Shah Karam',
+      alternateName: personAlternateNames,
+      disambiguatingDescription:
+        'Biomedical Engineering Ph.D. (Tarbiat Modares University), Assistant Professor, and Senior Software & Algorithm Engineer specializing in confocal microwave, photoacoustic, and thermal medical imaging; also indexed as Seyyed Abbas Shah Karam and (in 2015–2017 papers) under former surname Seyed Shah Karam Fard / KaramFard.',
+      jobTitle: 'Assistant Professor & Head of Biomedical Engineering Department; Senior Software & Algorithm Engineer',
+      url: sharedLinks.siteUrl,
+      email: [`mailto:${sharedLinks.email}`, `mailto:${sharedLinks.academicEmail}`],
+      telephone: ['+1-508-658-2171', '+98-912-594-4388'],
+      image: {
+        '@type': 'ImageObject',
+        url: portraitUrl,
+        width: 747,
+        height: 1000,
+      },
+      sameAs: [sharedLinks.linkedin, sharedLinks.github, sharedLinks.scholar],
+      worksFor: [
+        { '@type': 'CollegeOrUniversity', name: 'Allameh Helli Higher Education Institute, Chalous' },
+        { '@type': 'Organization', name: 'Sepehr Payesh' },
+      ],
+      knowsAbout: [
+        'Biomedical Engineering',
+        'Medical Imaging',
+        'Confocal Microwave Imaging',
+        'Photoacoustic Imaging',
+        'Medical Thermal Imaging',
+        'Delay-Multiply-and-Sum (DMAS)',
+        'Signal Processing',
+        'Artificial Intelligence',
+        'Python',
+        'C++',
+        'Qt / PySide',
+        'MATLAB',
+      ],
+      alumniOf: [
+        { '@type': 'CollegeOrUniversity', name: 'Tarbiat Modares University' },
+        { '@type': 'CollegeOrUniversity', name: 'K. N. Toosi University of Technology' },
+        { '@type': 'CollegeOrUniversity', name: 'University of Tehran' },
+      ],
+      hasCredential: [
+        {
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'degree',
+          name: 'Ph.D. in Biomedical Engineering (Bioelectric)',
+          recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Tarbiat Modares University' },
+        },
+        {
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'degree',
+          name: 'M.Sc. in Biomedical Engineering (Bioelectric)',
+          recognizedBy: { '@type': 'CollegeOrUniversity', name: 'K. N. Toosi University of Technology' },
+        },
+        {
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'degree',
+          name: 'B.Sc. in Electrical Engineering',
+          recognizedBy: { '@type': 'CollegeOrUniversity', name: 'University of Tehran' },
+        },
+      ],
+      knowsLanguage: ['Persian', 'English'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      url: sharedLinks.siteUrl,
+      name: 'Dr. Seyed Abbas Shah Karam',
+      alternateName: ['ShahKaram.ir', 'ShahKaram.github.io', 'دکتر سید عباس شاه‌کرم', 'دکتر شاه‌کرم'],
+      inLanguage: ['en', 'fa'],
+      publisher: { '@id': personId },
+      image: {
+        '@type': 'ImageObject',
+        url: logoPngUrl,
+        width: 512,
+        height: 512,
+      },
+    },
+    {
+      '@type': isCvPage ? 'WebPage' : 'ProfilePage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: title,
+      description,
+      inLanguage: content.lang,
+      dateModified: buildIsoDate,
+      isPartOf: { '@id': websiteId },
+      mainEntity: { '@id': personId },
+      about: { '@id': personId },
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: ogImageUrl,
+        width: 1200,
+        height: 630,
+      },
+    },
   ],
 };
 
@@ -67,8 +215,8 @@ const navLinks = [
   { href: `${basePrefix}/#contact`, label: content.nav.collaborate },
 ];
 
-const cvHref = isFa ? '/fa/cv' : '/cv';
-const homeHref = isFa ? '/fa' : '/';
+const cvHref = isFa ? '/fa/cv/' : '/cv/';
+const homeHref = isFa ? '/fa/' : '/';
 const langSwitchHref = isCvPage ? content.nav.switchCvLangHref : content.nav.switchLangHref;
 ---
 
@@ -79,22 +227,51 @@ const langSwitchHref = isCvPage ? content.nav.switchCvLangHref : content.nav.swi
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="keywords" content={metaKeywords} />
     <meta name="author" content={content.hero.fullName} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="theme-color" content="#0F172A" />
+
+    <!-- SEO Favicon & App Icon Suite -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="en" href={enAltUrl} />
     <link rel="alternate" hreflang="fa" href={faAltUrl} />
     <link rel="alternate" hreflang="x-default" href={enAltUrl} />
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <!-- Open Graph & Social Preview -->
+    <meta property="og:type" content={isCvPage ? 'website' : 'profile'} />
+    {!isCvPage && (
+      <>
+        <meta property="profile:first_name" content="Seyed Abbas" />
+        <meta property="profile:last_name" content="Shah Karam" />
+      </>
+    )}
+    <meta property="og:site_name" content={content.hero.fullName} />
+    <meta property="og:locale" content={isFa ? 'fa_IR' : 'en_US'} />
+    <meta property="og:locale:alternate" content={isFa ? 'en_US' : 'fa_IR'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={new URL(sharedLinks.avatar, sharedLinks.siteUrl).href} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:secure_url" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+
+    <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <!-- Fonts -->
     <link rel="preconnect" href={`https${'://'}${fontHost}`} />
@@ -119,9 +296,14 @@ const langSwitchHref = isCvPage ? content.nav.switchCvLangHref : content.nav.swi
     <header class="no-print sticky top-0 z-50 border-b border-slate-200/80 bg-white/85 glass-nav dark:border-slate-800/80 dark:bg-slate-950/85">
       <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <a href={homeHref} class="group flex items-center gap-2.5 focus:outline-none">
-          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-slate-900 to-teal-600 font-display text-sm font-extrabold tracking-tight text-white shadow-sm transition-transform group-hover:scale-105 dark:from-sky-500 dark:to-teal-500">
-            SK
-          </span>
+          <img
+            src="/images/logo.svg"
+            alt={content.nav.brandName}
+            width="36"
+            height="36"
+            decoding="async"
+            class="h-9 w-9 shrink-0 rounded-xl shadow-sm transition-transform group-hover:scale-105"
+          />
           <div class="leading-tight">
             <span class="block text-sm font-bold text-slate-900 dark:text-white">
               {content.nav.brandName}
