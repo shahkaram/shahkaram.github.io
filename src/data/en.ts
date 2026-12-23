@@ -617,13 +617,13 @@ export const enContent: SiteContent = {
           'Designed and built an end-to-end medical thermal imaging system (hardware, wireless dual-reference 5 Hz calibrator, 4-DOF positioning, Qt/PySide clinical software, and AI skin-injury severity analysis) awarded 1st Place in National Elite Projects (2024).',
       },
       {
-        role: 'English–Persian Professional Medical Interpreter (Remote)',
-        organization: '360smartlingo & U.S. Hospital Networks (MNX, LLK, IMS)',
+        role: 'English–Persian Professional Medical & Technical Interpreter (Remote)',
+        organization: '360smartlingo, U.S. Hospital Networks (MNX, LLK, IMS) & U.S. Organizations',
         location: 'Remote · U.S., UK, Canada & Ireland',
         period: 'May 2021 – Present',
-        categoryLabel: 'Healthcare Comm.',
+        categoryLabel: 'Healthcare & Comm.',
         summary:
-          'Delivering thousands of hours of high-precision clinical interpreting for hospitals across the U.S., UK, Canada, and Ireland, alongside freelance technical translation of biomedical engineering manuscripts.',
+          'Certified professional interpreter delivering thousands of hours of clinical interpreting for hospitals across the U.S., UK, Canada, and Ireland, alongside translation and interpreting across diverse technical domains for U.S.-based companies and organizations.',
       },
       {
         role: 'Collaborating Researcher & Algorithm Developer (BRIGID & MERIT)',
@@ -653,13 +653,13 @@ export const enContent: SiteContent = {
           'Managed engineering workflows, technical supervision, and regulatory standards for medical device development.',
       },
       {
-        role: 'STEM & Olympiad Instructor',
-        organization: 'National Organization for Development of Exceptional Talents (NODET) & Mehr Taban Intl. School',
-        location: 'Iran',
-        period: '2007 – 2020',
+        role: 'STEM, Olympiad & Gifted-Education Instructor',
+        organization: 'NODET (SAMPAD), Mehr Taban Intl. School & Najma Academy',
+        location: 'Iran · In-Person & Online',
+        period: '2007 – Present (19 Years)',
         categoryLabel: 'Education',
         summary:
-          'Taught programming (Python, C++), introductory AI, mathematics, physics, and practical electronics to gifted students and Olympiad contenders.',
+          'Nineteen years of instruction in mathematics, physics, analytical reasoning, programming (Python, C++), introductory AI, and practical electronics—achieving a 100% gifted-school (Tizhooshan/SAMPAD) entrance admission rate among personally prepared students across three consecutive years.',
       },
     ],
     education: [
@@ -701,6 +701,17 @@ export const enContent: SiteContent = {
       },
     ],
     teaching: {
+      experienceBadge: '19 Years of Teaching (2007–Present)',
+      philosophy:
+        'Concept-first, inquiry-driven instruction emphasizing mathematical rigor, independent reasoning, structured problem-solving, and systematic error analysis over rote memorization.',
+      achievementHighlight:
+        '100% gifted-school (Tizhooshan / SAMPAD) entrance exam admission among personally prepared students for three consecutive years.',
+      methods: [
+        'Concept-First Instruction',
+        'Step-by-Step Analytical Reasoning',
+        'Structured Problem-Solving',
+        'Systematic Error Analysis',
+      ],
       lecturing: [
         'Medical Imaging Systems',
         'Digital Signal Processing (DSP)',
@@ -726,13 +737,27 @@ export const enContent: SiteContent = {
         'Signals & Systems (TA)',
         'Logic Circuits & Programming Fundamentals (TA)',
       ],
-      mentoring: ['Python', 'C++', 'MATLAB', 'AI & Machine Learning Foundations', 'Practical Electronics', 'Mathematics & Physics Olympiads'],
+      mentoring: [
+        'Mathematics & Physics',
+        'Analytical Reasoning & Problem Solving',
+        'Gifted-School (SAMPAD) & Olympiad Prep',
+        'Python, C++ & MATLAB',
+        'AI & Machine Learning Foundations',
+        'Practical Electronics',
+      ],
+      profileLinkLabel: 'Najma Academy Instructor Profile',
+      profileUrl: sharedLinks.najmaEn,
     },
     awards: [
       {
         year: '2024',
         title: '1st Place, National Elite Projects',
         detail: 'Awarded for designing and building a complete AI-assisted medical thermal imaging system (hardware & software).',
+      },
+      {
+        year: 'Teaching',
+        title: '100% Gifted-School Admission Record (3 Consecutive Years)',
+        detail: 'Every student personally prepared for the Tizhooshan (SAMPAD) entrance exam achieved admission across three consecutive years.',
       },
       {
         year: '2022',

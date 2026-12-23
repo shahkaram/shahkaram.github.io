@@ -13,6 +13,8 @@ export const sharedLinks = {
   linkedin: buildUrl(['www', 'linkedin', 'com'], '/in/shahkaram/'),
   github: buildUrl(['github', 'com'], '/shahkaram'),
   scholar: buildUrl(['scholar', 'google', 'com'], '/citations?user=kyQyVE0AAAAJ&hl=en'),
+  najmaEn: buildUrl(['najma-academy', 'ir'], '/instructors/abbas-shahkaram/'),
+  najmaFa: buildUrl(['najma-academy', 'ir'], '/fa/instructors/abbas-shahkaram/'),
   papers: {
     bspc2022: buildUrl(['doi', 'org'], '/10.1016/j.bspc.2022.103516'),
     meas2021: buildUrl(['doi', 'org'], '/10.1016/j.measurement.2021.109283'),
@@ -204,9 +206,15 @@ export interface SiteContent {
     experiences: ExperienceItem[];
     education: EducationItem[];
     teaching: {
+      experienceBadge: string;
+      philosophy: string;
+      achievementHighlight: string;
+      methods: string[];
       lecturing: string[];
       taAdvising: string[];
       mentoring: string[];
+      profileLinkLabel: string;
+      profileUrl: string;
     };
     awards: AwardItem[];
     services: ServiceItem[];
