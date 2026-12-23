@@ -33,6 +33,16 @@
   unicode-bidi: isolate;
 }
 
+.cv-justify {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+html[lang="en"] .cv-justify {
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
 .bg-scientific-grid {
   background-size: 36px 36px;
   background-image:
