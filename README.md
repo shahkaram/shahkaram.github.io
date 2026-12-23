@@ -1,40 +1,47 @@
-# Dr. Seyed Abbas Shah Karam — Academic & MedTech R&D Portfolio
+# Dr. Seyed Abbas Shah Karam — Bilingual Academic & MedTech R&D Portfolio (EN / FA)
 
-Personal academic, research, and engineering portfolio built with **Astro** and **Tailwind CSS**, automatically built and deployed via **GitHub Actions** to **GitHub Pages**.
+Bilingual (English & Persian RTL) academic, research, and engineering portfolio built with **Astro** and **Tailwind CSS**, automatically built and deployed via **GitHub Actions** to **GitHub Pages**.
+
+## Routes
+
+- `/` — English Portfolio (Default for international audience)
+- `/cv` — English Printable Academic & Engineering CV
+- `/fa` — Persian (RTL) Portfolio (`Vazirmatn` typography)
+- `/fa/cv` — Persian (RTL) Printable CV
 
 ## Project Architecture
 
 ```text
-├── .github/workflows/deploy.yml   # Automated CI/CD deployment to GitHub Pages
+├── .github/workflows/deploy.yml     # Automated CI/CD deployment to GitHub Pages
 ├── public/
-│   ├── favicon.svg                # Custom SK monogram icon
-│   └── images/github-avatar.png   # Profile portrait (replace with high-res headshot anytime)
+│   ├── favicon.svg                  # Custom SK monogram icon
+│   └── images/portrait.jpg          # Optimized high-resolution portrait
 └── src/
-    ├── data/profile.ts            # Single source of truth for CV, publications, projects & BibTeX
-    ├── layouts/BaseLayout.astro   # SEO, JSON-LD Person schema, Dark/Light mode & Navigation
+    ├── data/
+    │   ├── types.ts                 # Shared links, verified DOIs & TypeScript schema
+    │   ├── en.ts                    # Complete English CV & portfolio data
+    │   └── fa.ts                    # Complete Persian CV & portfolio data
+    ├── layouts/BaseLayout.astro     # Bilingual RTL/LTR shell, hreflang SEO, JSON-LD & Dark Mode
     ├── components/
-    │   ├── BeamformingDemo.astro  # Interactive DAS vs. Fast/2-Stage DMAS comparison simulator
-    │   ├── ProjectsSection.astro  # Filterable R&D & hardware-software project showcase
-    │   ├── PublicationsSection.astro # Filterable publications hub with 1-click BibTeX copy
-    │   └── TimelineSection.astro  # Tabbed Experience, Education/Teaching, Awards & References
+    │   ├── PortfolioPage.astro      # Shared bilingual landing page template
+    │   ├── CvPage.astro             # Shared bilingual print-ready CV template
+    │   ├── BeamformingDemo.astro    # Interactive DAS vs. Fast/2-Stage DMAS comparison simulator
+    │   ├── ProjectsSection.astro    # Filterable engineering & R&D project showcase
+    │   ├── PublicationsSection.astro # Filterable publications hub with DOIs & 1-click BibTeX
+    │   └── TimelineSection.astro    # Tabbed Experience, Education, Service/Honors & References
     └── pages/
-        ├── index.astro            # Main landing page
-        ├── cv.astro               # Print-ready Academic CV (/cv)
-        └── robots.txt.ts          # Automatic robots.txt referencing generated sitemap
+        ├── index.astro & cv.astro
+        ├── fa/index.astro & fa/cv.astro
+        └── robots.txt.ts
 ```
 
-## Quick Updates & Maintenance
+## Updating Content & Deploying
 
-1. **Update Content (Papers, Projects, Experience, Google Scholar URL):**
-   Edit `src/data/profile.ts` — all sections and `/cv` update automatically.
-2. **Replace Portrait Photo:**
-   Place your high-resolution portrait in `public/images/portrait.jpg` and update `avatar` in `src/data/profile.ts`.
-3. **Add a Downloadable PDF CV:**
-   Place your PDF file in `public/CV_Seyed_Abbas_Shah_Karam.pdf` and update `pdfCvUrl` in `src/data/profile.ts` (currently points to the built-in printable `/cv` page).
-4. **Local Development & Deployment:**
-   ```bash
-   npm run dev      # Preview locally at localhost:4321
-   npm run build    # Verify production static build into ./dist
-   git add . && git commit -m "Update portfolio" && git push origin main
-   ```
-   Every push to `main` triggers GitHub Actions and publishes the updated site automatically.
+Edit `src/data/en.ts` and/or `src/data/fa.ts` (and `src/data/types.ts` for shared links), then run:
+
+```bash
+npm run build
+git add .
+git commit -m "Update bilingual CV content"
+git push origin main
+```

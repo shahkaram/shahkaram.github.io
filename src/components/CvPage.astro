@@ -1,0 +1,239 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { sharedLinks, type SiteContent } from '../data/types';
+
+interface Props {
+  content: SiteContent;
+}
+
+const { content } = Astro.props;
+const isFa = content.lang === 'fa';
+const homeHref = isFa ? '/fa' : '/';
+const cv = content.cvPage;
+const listSep = isFa ? '، ' : ', ';
+const siteDisplay = sharedLinks.siteUrl.replace(/^https?:\/\//, '');
+const linkedinDisplay = sharedLinks.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+---
+
+<BaseLayout content={content} isCvPage={true}>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+    <!-- Action Bar -->
+    <div class="no-print mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+      <div>
+        <p class="text-sm font-bold text-slate-900 dark:text-white">{cv.bannerTitle}</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">{cv.bannerSub}</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          href={homeHref}
+          class="rounded-lg border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+        >
+          {cv.backBtn}
+        </a>
+        <a
+          href={content.nav.switchCvLangHref}
+          class="rounded-lg border border-teal-300 bg-teal-50 px-3.5 py-2 text-xs font-bold text-teal-800 hover:bg-teal-100 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300"
+        >
+          {content.nav.switchLangLabel}
+        </a>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center gap-2 rounded-lg bg-slate-950 px-4 py-2 text-xs font-semibold text-white hover:bg-sky-700 dark:bg-sky-500 dark:text-slate-950"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect width="12" height="8" x="6" y="14"></rect>
+          </svg>
+          {cv.printBtn}
+        </button>
+      </div>
+    </div>
+
+    <!-- Printable Document -->
+    <article class="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm sm:p-12 dark:border-slate-800 dark:bg-slate-900/90 print:border-0 print:p-0 print:shadow-none">
+      <header class="flex flex-col gap-5 border-b-2 border-slate-900 pb-6 sm:flex-row sm:items-center sm:justify-between dark:border-sky-400 print:border-slate-900">
+        <div>
+          <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">
+            {content.hero.fullName}
+          </h1>
+          <p class="mt-1 text-sm font-semibold text-sky-700 dark:text-sky-400 print:text-slate-700">
+            {content.hero.headline}
+          </p>
+          <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600 dark:text-slate-300">
+            <span class="ltr-inline font-mono">{sharedLinks.email}</span>
+            <span class="ltr-inline font-mono">{content.contact.phoneDisplay}</span>
+            <span class="ltr-inline font-mono">{siteDisplay}</span>
+            <span class="ltr-inline font-mono">{linkedinDisplay}</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">{content.contact.affiliationDisplay}</p>
+        </div>
+        <img
+          src={sharedLinks.avatar}
+          alt={content.hero.fullName}
+          class="h-24 w-20 shrink-0 rounded-xl border border-slate-200 object-cover object-top dark:border-slate-700"
+        />
+      </header>
+
+      <!-- Summary -->
+      <section class="mt-6">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-teal-700 dark:text-teal-400">
+          {cv.sections.summary}
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+          {content.hero.bio}
+        </p>
+      </section>
+
+      <!-- Education -->
+      <section class="mt-7">
+        <h2 class="border-b border-slate-200 pb-1.5 text-xs font-bold uppercase tracking-widest text-teal-700 dark:border-slate-800 dark:text-teal-400">
+          {cv.sections.education}
+        </h2>
+        <div class="mt-4 space-y-4">
+          {content.background.education.map((edu) => (
+            <div>
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="text-sm font-bold text-slate-950 dark:text-white">
+                  {edu.degree} — {edu.field}
+                </h3>
+                <span class="text-xs font-medium text-slate-500">{edu.period}</span>
+              </div>
+              <p class="text-xs font-semibold text-slate-700 dark:text-slate-300">{edu.institution}</p>
+              <p class="mt-1 text-xs text-slate-600 dark:text-slate-400"><strong>{content.background.thesisLabel}:</strong> {edu.thesis}</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">{edu.supervisors}</p>
+              <p class="mt-1 text-xs text-teal-800 dark:text-teal-300">{edu.honors.join(' · ')}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section class="mt-7">
+        <h2 class="border-b border-slate-200 pb-1.5 text-xs font-bold uppercase tracking-widest text-teal-700 dark:border-slate-800 dark:text-teal-400">
+          {cv.sections.experience}
+        </h2>
+        <div class="mt-4 space-y-4">
+          {content.background.experiences.map((exp) => (
+            <div>
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="text-sm font-bold text-slate-950 dark:text-white">
+                  {exp.role} — <span class="font-semibold text-sky-700 dark:text-sky-400">{exp.organization}</span>
+                </h3>
+                <span class="text-xs text-slate-500">{exp.period}</span>
+              </div>
+              <p class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">{exp.summary}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Publications -->
+      <section class="mt-7">
+        <h2 class="border-b border-slate-200 pb-1.5 text-xs font-bold uppercase tracking-widest text-teal-700 dark:border-slate-800 dark:text-teal-400">
+          {cv.sections.publications}
+        </h2>
+        <ol class:list={['mt-4 list-decimal space-y-2 text-xs leading-relaxed text-slate-700 dark:text-slate-300', isFa ? 'pr-5' : 'pl-5']}>
+          {content.publicationsSection.items.map((pub) => (
+            <li>
+              <span class="font-semibold text-slate-950 dark:text-white">{pub.authors}</span> ({pub.year}).{' '}
+              “{pub.title}.” <em class="text-slate-800 dark:text-slate-200">{pub.venue}</em>{' '}
+              <span class="text-[11px] font-semibold text-teal-700 dark:text-teal-400">[{pub.metricsBadge ?? pub.typeLabel}]</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <!-- Selected Projects -->
+      <section class="mt-7">
+        <h2 class="border-b border-slate-200 pb-1.5 text-xs font-bold uppercase tracking-widest text-teal-700 dark:border-slate-800 dark:text-teal-400">
+          {cv.sections.projects}
+        </h2>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2">
+          {content.projectsSection.items.map((proj) => (
+            <div class="rounded-lg border border-slate-200/80 p-3 dark:border-slate-800">
+              <h3 class="text-xs font-bold text-slate-950 dark:text-white">{proj.title}</h3>
+              <p class="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">{proj.summary}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Service & Awards -->
+      <section class="mt-7 grid gap-6 sm:grid-cols-2">
+        <div>
+          <h2 class="border-b border-slate-200 pb-1.5 text-xs font-bold uppercase tracking-widest text-teal-700 dark:border-slate-800 dark:text-teal-400">
+            {cv.sections.awards}
+          </h2>
+          <ul class="mt-3 space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
+            {content.background.awards.map((a) => (
+              <li>
+                <strong class="font-mono text-slate-950 dark:text-white">{a.year}:</strong>{' '}
+                <strong>{a.title}</strong> — {a.detail}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="border-b border-slate-200 pb-1.5 text-xs font-bold uppercase tracking-widest text-teal-700 dark:border-slate-800 dark:text-teal-400">
+            {cv.sections.service}
+          </h2>
+          <ul class="mt-3 space-y-2 text-xs text-slate-700 dark:text-slate-300">
+            {content.background.services.map((s) => (
+              <li>
+                <strong class="text-slate-950 dark:text-white">{s.title}:</strong> {s.detail}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- Skills & Certificates -->
+      <section class="mt-7 grid gap-6 sm:grid-cols-2">
+        <div>
+          <h2 class="border-b border-slate-200 pb-1.5 text-xs font-bold uppercase tracking-widest text-teal-700 dark:border-slate-800 dark:text-teal-400">
+            {cv.sections.skills}
+          </h2>
+          <p class="mt-3 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+            <strong>{cv.languagesLabel}:</strong> {content.expertise.languages.map((l) => `${l.name} (${l.level})`).join(listSep)}
+          </p>
+          <p class="mt-2 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+            <strong>{cv.toolsLabel}:</strong> {content.expertise.tools.join(' · ')}
+          </p>
+          <p class="mt-2 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+            <strong>{cv.humanLanguagesLabel}:</strong> {content.expertise.humanLanguages.map((l) => `${l.name} (${l.level})`).join(' · ')}
+          </p>
+        </div>
+
+        <div>
+          <h2 class="border-b border-slate-200 pb-1.5 text-xs font-bold uppercase tracking-widest text-teal-700 dark:border-slate-800 dark:text-teal-400">
+            {cv.sections.certificates}
+          </h2>
+          <ul class="mt-3 space-y-1 text-xs text-slate-700 dark:text-slate-300">
+            {content.background.certificates.map((c) => (
+              <li>• <strong>{c.name}</strong> ({c.issuer}{c.note ? ` · ${c.note}` : ''})</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- References -->
+      <section class="mt-7">
+        <h2 class="border-b border-slate-200 pb-1.5 text-xs font-bold uppercase tracking-widest text-teal-700 dark:border-slate-800 dark:text-teal-400">
+          {cv.sections.references}
+        </h2>
+        <p class="mt-2 text-[11px] text-slate-500 dark:text-slate-400">{content.background.referencesNote}</p>
+        <div class="mt-3 grid gap-3 sm:grid-cols-3">
+          {content.background.references.map((ref) => (
+            <div class="text-xs">
+              <p class="font-bold text-slate-950 dark:text-white">{ref.name}</p>
+              <p class="text-slate-600 dark:text-slate-400">{ref.role}</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">{ref.institution} ({ref.country})</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </article>
+  </div>
+</BaseLayout>

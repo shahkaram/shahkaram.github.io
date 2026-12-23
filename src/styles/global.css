@@ -5,6 +5,7 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-persian: "Vazirmatn", "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -16,6 +17,20 @@
   h1, h2, h3, h4 {
     font-family: var(--font-display);
   }
+
+  html[lang="fa"],
+  html[lang="fa"] body,
+  html[lang="fa"] h1,
+  html[lang="fa"] h2,
+  html[lang="fa"] h3,
+  html[lang="fa"] h4 {
+    font-family: var(--font-persian);
+  }
+}
+
+.ltr-inline {
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .bg-scientific-grid {
@@ -49,6 +64,6 @@
     color: inherit !important;
   }
   @page {
-    margin: 14mm;
+    margin: 13mm;
   }
 }

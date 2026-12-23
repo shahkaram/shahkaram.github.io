@@ -1,37 +1,33 @@
 ---
-import { profile } from '../data/profile';
+import type { SiteContent } from '../data/types';
 
-const categories = [
-  'All',
-  'Medical Imaging',
-  'Software & Toolboxes',
-  'Hardware & Embedded',
-  'AI & Vision',
-] as const;
+interface Props {
+  content: SiteContent;
+}
+
+const { content } = Astro.props;
+const section = content.projectsSection;
 ---
 
 <section id="projects" class="scroll-mt-20 border-y border-slate-200/80 bg-white py-20 dark:border-slate-800/80 dark:bg-slate-900/40">
   <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-      <div>
-        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-teal-600 dark:text-teal-400">
-          Selected Engineering &amp; R&amp;D Systems
-        </span>
-        <h2 class="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-          Flagship Projects &amp; Hardware–Software Systems
-        </h2>
-        <p class="mt-2 max-w-2xl text-slate-600 dark:text-slate-400">
-          Translating theoretical signal processing, electromagnetics, and AI into operational clinical instruments, toolboxes, and real-time analytics platforms.
-        </p>
-      </div>
+    <div>
+      <span class="text-xs font-semibold uppercase tracking-widest text-teal-600 dark:text-teal-400">
+        {section.eyebrow}
+      </span>
+      <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        {section.title}
+      </h2>
+      <p class="mt-2 max-w-2xl text-slate-600 dark:text-slate-400">
+        {section.subtitle}
+      </p>
     </div>
 
-    <!-- Category Filters -->
-    <div class="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by category">
-      {categories.map((cat, idx) => (
+    <div class="mt-8 flex flex-wrap gap-2" role="tablist">
+      {section.categories.map((cat, idx) => (
         <button
           type="button"
-          data-proj-filter={cat}
+          data-proj-filter={cat.key}
           class:list={[
             'proj-filter-btn rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition-all',
             idx === 0
@@ -39,29 +35,28 @@ const categories = [
               : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-700',
           ]}
         >
-          {cat}
+          {cat.label}
         </button>
       ))}
     </div>
 
-    <!-- Project Grid -->
     <div class="mt-8 grid gap-6 md:grid-cols-2">
-      {profile.projects.map((project) => (
+      {section.items.map((project) => (
         <article
-          data-proj-cat={project.category}
+          data-proj-cat={project.categoryKey}
           class="proj-card group flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition-all hover:-translate-y-0.5 hover:border-sky-400/70 hover:bg-white hover:shadow-xl hover:shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-950/60 dark:hover:border-sky-700 dark:hover:bg-slate-900/90"
         >
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="rounded-md bg-teal-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-teal-800 dark:bg-teal-950/70 dark:text-teal-300">
-                {project.category}
+              <span class="rounded-md bg-teal-50 px-2.5 py-1 text-[11px] font-semibold text-teal-800 dark:bg-teal-950/70 dark:text-teal-300">
+                {project.categoryLabel}
               </span>
-              <span class="font-mono text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                 {project.badge}
               </span>
             </div>
 
-            <h3 class="mt-4 font-display text-xl font-bold leading-snug text-slate-900 group-hover:text-sky-700 dark:text-white dark:group-hover:text-sky-300">
+            <h3 class="mt-4 text-lg font-bold leading-snug text-slate-900 group-hover:text-sky-700 dark:text-white dark:group-hover:text-sky-300">
               {project.title}
             </h3>
 
@@ -69,22 +64,21 @@ const categories = [
               {project.summary}
             </p>
 
-            <!-- Expandable Technical Architecture Details -->
             <details class="mt-4 rounded-xl border border-slate-200/80 bg-white/80 p-3.5 text-xs leading-relaxed text-slate-600 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300">
-              <summary class="cursor-pointer font-mono font-semibold text-slate-800 select-none hover:text-sky-600 dark:text-slate-200 dark:hover:text-sky-400">
-                Technical Architecture &amp; Impact
+              <summary class="cursor-pointer font-semibold text-slate-800 select-none hover:text-sky-600 dark:text-slate-200 dark:hover:text-sky-400">
+                {section.detailsSummary}
               </summary>
               <div class="mt-3 space-y-2 border-t border-slate-100 pt-3 dark:border-slate-800">
-                <p><strong class="text-slate-900 dark:text-white">Challenge:</strong> {project.challenge}</p>
-                <p><strong class="text-slate-900 dark:text-white">Engineering Solution:</strong> {project.solution}</p>
-                <p><strong class="text-teal-700 dark:text-teal-400">Outcome:</strong> {project.impact}</p>
+                <p><strong class="text-slate-900 dark:text-white">{section.challengeLabel}:</strong> {project.challenge}</p>
+                <p><strong class="text-slate-900 dark:text-white">{section.solutionLabel}:</strong> {project.solution}</p>
+                <p><strong class="text-teal-700 dark:text-teal-400">{section.outcomeLabel}:</strong> {project.impact}</p>
               </div>
             </details>
           </div>
 
           <div class="mt-5 flex flex-wrap gap-1.5 border-t border-slate-200/70 pt-4 dark:border-slate-800">
             {project.stack.map((tech) => (
-              <span class="rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[11px] text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+              <span class="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
                 {tech}
               </span>
             ))}

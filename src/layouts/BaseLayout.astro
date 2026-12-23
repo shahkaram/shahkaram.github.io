@@ -1,90 +1,110 @@
 ---
 import '../styles/global.css';
-import { profile } from '../data/profile';
+import { sharedLinks, type SiteContent } from '../data/types';
 
 interface Props {
-  title?: string;
-  description?: string;
+  content: SiteContent;
   isCvPage?: boolean;
 }
 
-const {
-  title = `${profile.fullName} — Biomedical Imaging, Beamforming & AI`,
-  description = 'Personal academic and engineering portfolio of Dr. Seyed Abbas Shah Karam — Biomedical Imaging Researcher, Nonlinear Beamforming Specialist (DMAS/Fast-DMAS), and AI Systems Engineer.',
-  isCvPage = false,
-} = Astro.props;
+const { content, isCvPage = false } = Astro.props;
+const isFa = content.lang === 'fa';
+const basePrefix = isFa ? '/fa' : '';
+
+const title = isCvPage ? content.meta.cvTitle : content.meta.title;
+const description = isCvPage ? content.meta.cvDescription : content.meta.description;
 
 const fontHost = ['fonts', 'googleapis', 'com'].join('.');
 const fontStaticHost = ['fonts', 'gstatic', 'com'].join('.');
-const fontsHref = `https${'://'}${fontHost}/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap`;
+const fontsHref = `https${'://'}${fontHost}/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap`;
 const schemaContext = `https${'://'}${['schema', 'org'].join('.')}`;
+
+const canonicalUrl = new URL(Astro.url.pathname, sharedLinks.siteUrl).href;
+const enAltUrl = new URL(isCvPage ? '/cv' : '/', sharedLinks.siteUrl).href;
+const faAltUrl = new URL(isCvPage ? '/fa/cv' : '/fa', sharedLinks.siteUrl).href;
 
 const jsonLd = {
   '@context': schemaContext,
   '@type': 'Person',
-  name: profile.fullName,
-  alternateName: ['Seyed Abbas Shah Karam', 'S. A. Shah Karam', 'Abbas Shah Karam'],
-  jobTitle: profile.subheadline,
-  url: profile.siteUrl,
-  email: `mailto:${profile.email}`,
-  sameAs: [profile.links.linkedin, profile.links.github, profile.links.scholar],
+  name: 'Dr. Seyed Abbas Shah Karam',
+  alternateName: ['Seyed Abbas Shah Karam', 'دکتر سید عباس شاه کرم', 'S. A. Shah Karam'],
+  jobTitle: 'Assistant Professor & Head of Biomedical Engineering Department; Senior Software & Algorithm Engineer',
+  url: sharedLinks.siteUrl,
+  email: `mailto:${sharedLinks.email}`,
+  image: new URL(sharedLinks.avatar, sharedLinks.siteUrl).href,
+  sameAs: [sharedLinks.linkedin, sharedLinks.github, sharedLinks.scholar],
+  worksFor: [
+    { '@type': 'CollegeOrUniversity', name: 'Allameh Helli Higher Education Institute, Chalous' },
+    { '@type': 'Organization', name: 'Sepehr Payesh' },
+  ],
   knowsAbout: [
     'Biomedical Engineering',
     'Medical Imaging',
     'Confocal Microwave Imaging',
     'Photoacoustic Imaging',
-    'Ultrasound Beamforming',
+    'Medical Thermal Imaging',
     'Delay-Multiply-and-Sum (DMAS)',
     'Signal Processing',
     'Artificial Intelligence',
+    'Python',
+    'C++',
+    'Qt / PySide',
+    'MATLAB',
   ],
   alumniOf: [
     { '@type': 'CollegeOrUniversity', name: 'Tarbiat Modares University' },
-    { '@type': 'CollegeOrUniversity', name: 'K.N. Toosi University of Technology' },
+    { '@type': 'CollegeOrUniversity', name: 'K. N. Toosi University of Technology' },
     { '@type': 'CollegeOrUniversity', name: 'University of Tehran' },
   ],
 };
 
 const navLinks = [
-  { href: '/#research', label: 'Research' },
-  { href: '/#projects', label: 'Projects' },
-  { href: '/#publications', label: 'Publications' },
-  { href: '/#expertise', label: 'Expertise' },
-  { href: '/#background', label: 'Background' },
-  { href: '/#contact', label: 'Collaborate' },
+  { href: `${basePrefix}/#research`, label: content.nav.research },
+  { href: `${basePrefix}/#projects`, label: content.nav.projects },
+  { href: `${basePrefix}/#publications`, label: content.nav.publications },
+  { href: `${basePrefix}/#expertise`, label: content.nav.expertise },
+  { href: `${basePrefix}/#background`, label: content.nav.background },
+  { href: `${basePrefix}/#contact`, label: content.nav.collaborate },
 ];
+
+const cvHref = isFa ? '/fa/cv' : '/cv';
+const homeHref = isFa ? '/fa' : '/';
+const langSwitchHref = isCvPage ? content.nav.switchCvLangHref : content.nav.switchLangHref;
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang={content.lang} dir={content.dir} class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="author" content={profile.fullName} />
+    <meta name="author" content={content.hero.fullName} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={new URL(Astro.url.pathname, profile.siteUrl).href} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={enAltUrl} />
+    <link rel="alternate" hreflang="fa" href={faAltUrl} />
+    <link rel="alternate" hreflang="x-default" href={enAltUrl} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={new URL(Astro.url.pathname, profile.siteUrl).href} />
-    <meta property="og:image" content={new URL(profile.avatar, profile.siteUrl).href} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={new URL(sharedLinks.avatar, sharedLinks.siteUrl).href} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
-    <!-- Google Fonts -->
+    <!-- Fonts -->
     <link rel="preconnect" href={`https${'://'}${fontHost}`} />
     <link rel="preconnect" href={`https${'://'}${fontStaticHost}`} crossorigin />
     <link href={fontsHref} rel="stylesheet" />
 
-    <!-- Structured Data (JSON-LD) -->
+    <!-- Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    <!-- Prevent FOUC on theme load -->
+    <!-- Prevent theme flash -->
     <script is:inline>
       (() => {
         const stored = localStorage.getItem('theme');
@@ -96,25 +116,23 @@ const navLinks = [
     </script>
   </head>
   <body class="min-h-screen bg-slate-50 text-slate-900 antialiased selection:bg-sky-500/20 selection:text-sky-900 dark:bg-slate-950 dark:text-slate-100 dark:selection:bg-sky-400/30 dark:selection:text-sky-100">
-    <!-- Top Navigation -->
-    <header class="no-print sticky top-0 z-50 border-b border-slate-200/80 bg-white/80 glass-nav dark:border-slate-800/80 dark:bg-slate-950/80">
+    <header class="no-print sticky top-0 z-50 border-b border-slate-200/80 bg-white/85 glass-nav dark:border-slate-800/80 dark:bg-slate-950/85">
       <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-        <a href="/" class="group flex items-center gap-2.5 focus:outline-none">
-          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-slate-900 to-teal-600 font-display text-sm font-extrabold tracking-tight text-white shadow-sm transition-transform group-hover:scale-105 dark:from-sky-500 dark:to-teal-500">
-            {profile.monogram}
+        <a href={homeHref} class="group flex items-center gap-2.5 focus:outline-none">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-slate-900 to-teal-600 font-display text-sm font-extrabold tracking-tight text-white shadow-sm transition-transform group-hover:scale-105 dark:from-sky-500 dark:to-teal-500">
+            SK
           </span>
           <div class="leading-tight">
-            <span class="block font-display text-sm font-bold text-slate-900 dark:text-white">
-              Dr. Shah Karam
+            <span class="block text-sm font-bold text-slate-900 dark:text-white">
+              {content.nav.brandName}
             </span>
-            <span class="block font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Biomedical Imaging · AI
+            <span class="block text-[10px] tracking-wide text-slate-500 dark:text-slate-400">
+              {content.nav.brandSub}
             </span>
           </div>
         </a>
 
-        <!-- Desktop Links -->
-        <nav class="hidden items-center gap-1 md:flex" aria-label="Main navigation">
+        <nav class="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
           {navLinks.map((item) => (
             <a
               href={item.href}
@@ -125,13 +143,25 @@ const navLinks = [
           ))}
         </nav>
 
-        <!-- Actions -->
         <div class="flex items-center gap-2">
+          <!-- Bilingual Switcher -->
           <a
-            href={isCvPage ? '/' : '/cv'}
-            class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs font-semibold text-slate-800 shadow-xs transition-all hover:border-sky-500 hover:text-sky-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-sky-300"
+            href={langSwitchHref}
+            aria-label={isFa ? 'Switch to English' : 'تغییر زبان به فارسی'}
+            class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-teal-300/80 bg-teal-50/80 px-3 text-xs font-bold text-teal-800 transition-all hover:bg-teal-100 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300 dark:hover:bg-teal-900/60"
           >
-            {isCvPage ? '← Portfolio' : 'CV / Print'}
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span>{content.nav.switchLangLabel}</span>
+          </a>
+
+          <a
+            href={isCvPage ? homeHref : cvHref}
+            class="hidden items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-2xs transition-all hover:border-sky-500 hover:text-sky-700 sm:inline-flex dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-sky-300"
+          >
+            {isCvPage ? content.nav.portfolioButton : content.nav.cvButton}
           </a>
 
           <button
@@ -153,7 +183,7 @@ const navLinks = [
             id="mobile-menu-btn"
             type="button"
             aria-label="Open menu"
-            class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 md:hidden dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+            class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 lg:hidden dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
           >
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <path d="M4 7h16M4 12h16M4 17h16"></path>
@@ -162,8 +192,7 @@ const navLinks = [
         </div>
       </div>
 
-      <!-- Mobile Menu -->
-      <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-4 py-3 md:hidden dark:border-slate-800 dark:bg-slate-950">
+      <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-4 py-3 lg:hidden dark:border-slate-800 dark:bg-slate-950">
         <div class="flex flex-col gap-1">
           {navLinks.map((item) => (
             <a
@@ -173,6 +202,12 @@ const navLinks = [
               {item.label}
             </a>
           ))}
+          <a
+            href={isCvPage ? homeHref : cvHref}
+            class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-semibold text-sky-700 hover:bg-slate-100 dark:text-sky-400 dark:hover:bg-slate-800"
+          >
+            {isCvPage ? content.nav.portfolioButton : content.nav.cvButton}
+          </a>
         </div>
       </div>
     </header>
@@ -181,19 +216,19 @@ const navLinks = [
       <slot />
     </main>
 
-    <!-- Footer -->
     <footer class="no-print border-t border-slate-200 bg-white py-10 dark:border-slate-800/80 dark:bg-slate-950">
       <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-sm text-slate-500 sm:flex-row sm:px-6 lg:px-8 dark:text-slate-400">
         <div>
-          <span class="font-semibold text-slate-800 dark:text-slate-200">{profile.fullName}</span>
+          <span class="font-semibold text-slate-800 dark:text-slate-200">{content.hero.fullName}</span>
           <span class="mx-2 text-slate-300 dark:text-slate-700">|</span>
-          <span>Biomedical Engineering &amp; AI Systems</span>
+          <span>{content.footer.tagline}</span>
         </div>
-        <div class="flex items-center gap-5 font-mono text-xs">
-          <a href={profile.links.scholar} target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400">Scholar</a>
-          <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400">LinkedIn</a>
-          <a href={profile.links.github} target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400">GitHub</a>
-          <a href="/cv" class="hover:text-sky-600 dark:hover:text-sky-400">Printable CV</a>
+        <div class="flex flex-wrap items-center gap-4 text-xs">
+          <a href={sharedLinks.scholar} target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400">Google Scholar</a>
+          <a href={sharedLinks.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400">LinkedIn</a>
+          <a href={sharedLinks.github} target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400">GitHub</a>
+          <a href={cvHref} class="hover:text-sky-600 dark:hover:text-sky-400">{content.footer.cvLinkLabel}</a>
+          <a href={langSwitchHref} class="font-bold text-teal-700 hover:underline dark:text-teal-400">{content.nav.switchLangLabel}</a>
         </div>
       </div>
     </footer>

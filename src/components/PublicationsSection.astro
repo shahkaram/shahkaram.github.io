@@ -1,13 +1,20 @@
 ---
-import { profile } from '../data/profile';
+import { sharedLinks, type SiteContent } from '../data/types';
 
-const categories = ['All', 'Journal', 'Conference', 'Book', 'Patent'] as const;
+interface Props {
+  content: SiteContent;
+}
+
+const { content } = Astro.props;
+const section = content.publicationsSection;
+const isFa = content.lang === 'fa';
+
 const counts: Record<string, number> = {
-  All: profile.publications.length,
-  Journal: profile.publications.filter((p) => p.type === 'Journal').length,
-  Conference: profile.publications.filter((p) => p.type === 'Conference').length,
-  Book: profile.publications.filter((p) => p.type === 'Book').length,
-  Patent: profile.publications.filter((p) => p.type === 'Patent').length,
+  All: section.items.length,
+  Journal: section.items.filter((p) => p.typeKey === 'Journal').length,
+  Conference: section.items.filter((p) => p.typeKey === 'Conference').length,
+  Book: section.items.filter((p) => p.typeKey === 'Book').length,
+  Patent: section.items.filter((p) => p.typeKey === 'Patent').length,
 };
 ---
 
@@ -15,37 +22,37 @@ const counts: Record<string, number> = {
   <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
       <div>
-        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-teal-600 dark:text-teal-400">
-          Scholarly Output &amp; IP
+        <span class="text-xs font-semibold uppercase tracking-widest text-teal-600 dark:text-teal-400">
+          {section.eyebrow}
         </span>
-        <h2 class="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-          Publications, Book &amp; Patent
+        <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+          {section.title}
         </h2>
         <p class="mt-2 max-w-2xl text-slate-600 dark:text-slate-400">
-          Peer-reviewed journal articles in IEEE and Elsevier, international conference proceedings, an authored monograph, and a medical thermal imaging patent.
+          {section.subtitle}
         </p>
       </div>
 
       <a
-        href={profile.links.scholar}
+        href={sharedLinks.scholar}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex shrink-0 items-center gap-2 self-start rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 shadow-xs transition-all hover:border-sky-500 hover:text-sky-700 md:self-auto dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-sky-300"
+        class="inline-flex shrink-0 items-center gap-2 self-start rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 shadow-2xs transition-all hover:border-sky-500 hover:text-sky-700 md:self-auto dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-sky-300"
       >
-        Google Scholar
+        <span>{section.scholarBtn}</span>
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M7 17L17 7M7 7h10v10"></path>
         </svg>
       </a>
     </div>
 
-    <!-- Filter & Search Controls -->
+    <!-- Filters & Search -->
     <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter publications by type">
-        {categories.map((cat, idx) => (
+      <div class="flex flex-wrap gap-2" role="tablist">
+        {section.categories.map((cat, idx) => (
           <button
             type="button"
-            data-pub-filter={cat}
+            data-pub-filter={cat.key}
             class:list={[
               'pub-filter-btn inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition-all',
               idx === 0
@@ -53,8 +60,8 @@ const counts: Record<string, number> = {
                 : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-700',
             ]}
           >
-            <span>{cat}</span>
-            <span class="font-mono text-[10px] opacity-75">({counts[cat]})</span>
+            <span>{cat.label}</span>
+            <span class="font-mono text-[10px] opacity-75">({counts[cat.key] ?? 0})</span>
           </button>
         ))}
       </div>
@@ -63,22 +70,34 @@ const counts: Record<string, number> = {
         <input
           id="pub-search"
           type="search"
-          placeholder="Filter by keyword or venue..."
-          class="w-full rounded-xl border border-slate-200 bg-white py-2 pr-3 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500"
+          placeholder={section.searchPlaceholder}
+          class:list={[
+            'w-full rounded-xl border border-slate-200 bg-white py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500',
+            isFa ? 'pr-9 pl-3' : 'pr-3 pl-9',
+          ]}
         />
-        <svg class="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg
+          class:list={[
+            'pointer-events-none absolute top-2.5 h-4 w-4 text-slate-400',
+            isFa ? 'right-3' : 'left-3',
+          ]}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
           <circle cx="11" cy="11" r="8"></circle>
           <path d="m21 21-4.3-4.3"></path>
         </svg>
       </div>
     </div>
 
-    <!-- Publication Cards -->
+    <!-- Publications List -->
     <div id="pub-list" class="mt-6 space-y-4">
-      {profile.publications.map((pub) => (
+      {section.items.map((pub) => (
         <article
-          data-type={pub.type}
-          data-search={`${pub.title} ${pub.authors} ${pub.venue} ${pub.tags.join(' ')} ${pub.year}`.toLowerCase()}
+          data-type={pub.typeKey}
+          data-search={`${pub.title} ${pub.authors} ${pub.venue} ${pub.tags.join(' ')} ${pub.year} ${pub.metricsBadge ?? ''}`.toLowerCase()}
           class="pub-item rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:border-sky-300 hover:shadow-md hover:shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-sky-800"
         >
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -88,18 +107,18 @@ const counts: Record<string, number> = {
               </span>
               <span
                 class:list={[
-                  'rounded-md px-2.5 py-0.5 font-mono text-[11px] font-semibold',
-                  pub.type === 'Journal' && 'bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300',
-                  pub.type === 'Conference' && 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300',
-                  pub.type === 'Book' && 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300',
-                  pub.type === 'Patent' && 'bg-teal-50 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300',
+                  'rounded-md px-2.5 py-0.5 text-[11px] font-semibold',
+                  pub.typeKey === 'Journal' && 'bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300',
+                  pub.typeKey === 'Conference' && 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300',
+                  pub.typeKey === 'Book' && 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300',
+                  pub.typeKey === 'Patent' && 'bg-teal-50 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300',
                 ]}
               >
-                {pub.publisherBadge ?? pub.type}
+                {pub.metricsBadge ?? pub.typeLabel}
               </span>
-              {pub.status !== 'Published' && (
-                <span class="rounded-md border border-amber-300/70 bg-amber-50/70 px-2 py-0.5 font-mono text-[10px] font-medium text-amber-800 dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-300">
-                  {pub.status}
+              {pub.statusKey !== 'Published' && (
+                <span class="rounded-md border border-amber-300/70 bg-amber-50/70 px-2 py-0.5 text-[10px] font-semibold text-amber-800 dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-300">
+                  {pub.statusLabel}
                 </span>
               )}
             </div>
@@ -108,13 +127,14 @@ const counts: Record<string, number> = {
               <button
                 type="button"
                 data-copy-bib={pub.id}
-                class="copy-bib-btn inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 transition-colors hover:border-teal-500 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-teal-400 dark:hover:text-teal-300"
+                data-copied-label={section.copiedBibLabel}
+                class="copy-bib-btn inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-700 transition-colors hover:border-teal-500 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-teal-400 dark:hover:text-teal-300"
               >
                 <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <rect width="14" height="14" x="8" y="8" rx="2"></rect>
                   <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
                 </svg>
-                <span>Copy BibTeX</span>
+                <span>{section.copyBibLabel}</span>
               </button>
 
               <button
@@ -129,9 +149,9 @@ const counts: Record<string, number> = {
                 href={pub.url}
                 target={pub.url.startsWith('#') ? undefined : '_blank'}
                 rel={pub.url.startsWith('#') ? undefined : 'noopener noreferrer'}
-                class="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1 font-mono text-[11px] font-medium text-white transition-colors hover:bg-sky-600 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+                class="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-white transition-colors hover:bg-sky-600 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
               >
-                <span>View</span>
+                <span>{section.viewLabel}</span>
                 <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                   <path d="M7 17L17 7M7 7h10v10"></path>
                 </svg>
@@ -139,7 +159,7 @@ const counts: Record<string, number> = {
             </div>
           </div>
 
-          <h3 class="mt-3 font-display text-lg font-bold leading-snug text-slate-900 dark:text-white">
+          <h3 class="mt-3 text-base font-bold leading-snug text-slate-900 sm:text-lg dark:text-white">
             {pub.title}
           </h3>
           <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
@@ -154,7 +174,7 @@ const counts: Record<string, number> = {
 
           <div class="mt-3 flex flex-wrap gap-1.5">
             {pub.tags.map((tag) => (
-              <span class="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] text-slate-600 dark:bg-slate-800/80 dark:text-slate-300">
+              <span class="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600 dark:bg-slate-800/80 dark:text-slate-300">
                 {tag}
               </span>
             ))}
@@ -162,14 +182,15 @@ const counts: Record<string, number> = {
 
           <pre
             id={`bib-${pub.id}`}
-            class="mt-4 hidden overflow-x-auto rounded-xl border border-slate-200 bg-slate-950 p-4 font-mono text-xs leading-relaxed text-sky-200 dark:border-slate-700"
+            dir="ltr"
+            class="mt-4 hidden overflow-x-auto rounded-xl border border-slate-200 bg-slate-950 p-4 text-left font-mono text-xs leading-relaxed text-sky-200 dark:border-slate-700"
           ><code>{pub.bibtex}</code></pre>
         </article>
       ))}
     </div>
 
     <p id="pub-empty" class="mt-8 hidden rounded-xl border border-dashed border-slate-300 py-8 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
-      No publications match your current filter.
+      {section.emptyMessage}
     </p>
   </div>
 </section>
@@ -228,7 +249,7 @@ const counts: Record<string, number> = {
           const label = btn.querySelector('span');
           if (label) {
             const orig = label.textContent;
-            label.textContent = 'Copied!';
+            label.textContent = btn.dataset.copiedLabel || 'Copied!';
             setTimeout(() => {
               label.textContent = orig;
             }, 1800);
