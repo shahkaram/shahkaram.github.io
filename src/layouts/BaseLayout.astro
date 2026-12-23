@@ -23,7 +23,7 @@ const normalizedPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `
 const canonicalUrl = new URL(normalizedPath, sharedLinks.siteUrl).href;
 const enAltUrl = new URL(isCvPage ? '/cv/' : '/', sharedLinks.siteUrl).href;
 const faAltUrl = new URL(isCvPage ? '/fa/cv/' : '/fa/', sharedLinks.siteUrl).href;
-const buildIsoDate = new Date().toISOString().split('T')[0];
+const buildIsoDate = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
 
 const ogImagePath = isFa ? '/images/og-fa.jpg' : '/images/og-en.jpg';
 const ogImageUrl = new URL(ogImagePath, sharedLinks.siteUrl).href;
