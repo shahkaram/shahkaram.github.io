@@ -38,6 +38,7 @@ export const GET: APIRoute = () => {
     `- **Emails**: ${sharedLinks.email} | ${sharedLinks.academicEmail}`,
     `- **Phone**: U.S. ${sharedLinks.phoneUS} | Iran ${sharedLinks.phoneIR}`,
     `- **Google Scholar**: ${sharedLinks.scholar}`,
+    `- **ORCID**: ${sharedLinks.orcid}`,
     `- **LinkedIn**: ${sharedLinks.linkedin}`,
     `- **GitHub**: ${sharedLinks.github}`,
     `- **Najma Academy Instructor Profile**: ${sharedLinks.najmaEn} | ${sharedLinks.najmaFa}`,

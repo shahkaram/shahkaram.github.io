@@ -82,6 +82,12 @@ export function buildPersonNode() {
     jobTitle:
       'Assistant Professor & Head of Biomedical Engineering Department; Senior Software & Algorithm Engineer',
     url: sharedLinks.siteUrl,
+    identifier: {
+      '@type': 'PropertyValue',
+      propertyID: 'ORCID',
+      value: sharedLinks.orcidId,
+      url: sharedLinks.orcid,
+    },
     email: [`mailto:${sharedLinks.email}`, `mailto:${sharedLinks.academicEmail}`],
     telephone: ['+1-508-658-2171', '+98-912-594-4388'],
     image: {
@@ -91,9 +97,10 @@ export function buildPersonNode() {
       height: 1000,
     },
     sameAs: [
+      sharedLinks.orcid,
+      sharedLinks.scholar,
       sharedLinks.linkedin,
       sharedLinks.github,
-      sharedLinks.scholar,
       sharedLinks.najmaEn,
       sharedLinks.najmaFa,
     ],

@@ -13,6 +13,8 @@ export const sharedLinks = {
   linkedin: buildUrl(['www', 'linkedin', 'com'], '/in/shahkaram/'),
   github: buildUrl(['github', 'com'], '/shahkaram'),
   scholar: buildUrl(['scholar', 'google', 'com'], '/citations?user=kyQyVE0AAAAJ&hl=en'),
+  orcidId: '0000-0002-7030-6772',
+  orcid: buildUrl(['orcid', 'org'], '/0000-0002-7030-6772'),
   najmaEn: buildUrl(['najma-academy', 'ir'], '/instructors/abbas-shahkaram/'),
   najmaFa: buildUrl(['najma-academy', 'ir'], '/fa/instructors/abbas-shahkaram/'),
   papers: {

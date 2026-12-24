@@ -29,6 +29,7 @@ export const GET: APIRoute = () => {
     `- Phone (U.S.): ${sharedLinks.phoneUS}`,
     `- Phone (Iran): ${sharedLinks.phoneIR}`,
     `- Google Scholar: ${sharedLinks.scholar}`,
+    `- ORCID: ${sharedLinks.orcid}`,
     `- LinkedIn: ${sharedLinks.linkedin}`,
     `- GitHub: ${sharedLinks.github}`,
     `- Najma Academy (EN): ${sharedLinks.najmaEn}`,

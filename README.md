@@ -21,6 +21,7 @@ Official bilingual (English & Persian RTL) academic, biomedical engineering, and
 ## Verified Profiles & Contact
 
 - **Google Scholar**: https://scholar.google.com/citations?user=kyQyVE0AAAAJ&hl=en
+- **ORCID**: https://orcid.org/0000-0002-7030-6772
 - **LinkedIn**: https://www.linkedin.com/in/shahkaram/
 - **Najma Academy**: https://najma-academy.ir/instructors/abbas-shahkaram/ | https://najma-academy.ir/fa/instructors/abbas-shahkaram/
 - **Email**: `shahkaram.abbas@gmail.com` | `seyyedabbasshah@modares.ac.ir`

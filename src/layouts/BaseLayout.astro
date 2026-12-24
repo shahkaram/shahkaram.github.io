@@ -115,6 +115,7 @@ const langSwitchHref = isCvPage ? content.nav.switchCvLangHref : content.nav.swi
     <link rel="alternate" type="application/ld+json" title="Schema.org Person Knowledge Graph" href="/profile.json" />
 
     <!-- Verified Cross-Platform Identity (IndieWeb rel=me) -->
+    <link rel="me" href={sharedLinks.orcid} />
     <link rel="me" href={sharedLinks.linkedin} />
     <link rel="me" href={sharedLinks.github} />
     <link rel="me" href={sharedLinks.scholar} />
@@ -285,6 +286,7 @@ const langSwitchHref = isCvPage ? content.nav.switchCvLangHref : content.nav.swi
         </div>
         <div class="flex flex-wrap items-center gap-4 text-xs">
           <a href={sharedLinks.scholar} target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400">Google Scholar</a>
+          <a href={sharedLinks.orcid} target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400">ORCID</a>
           <a href={sharedLinks.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400">LinkedIn</a>
           <a href={sharedLinks.github} target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400">GitHub</a>
           <a href={cvHref} class="hover:text-sky-600 dark:hover:text-sky-400">{content.footer.cvLinkLabel}</a>
