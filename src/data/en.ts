@@ -209,7 +209,7 @@ export const enContent: SiteContent = {
         solution:
           'Engineered signal conditioning circuitry paired with spectral feature extraction and multi-layer rough neural network classification.',
         impact:
-          'Completed as M.Sc. research (Rank #2 graduate) and published at the 22nd Iranian Conference on Biomedical Engineering.',
+          'Completed as M.Sc. research (Rank #1 graduate) and published at the 22nd Iranian Conference on Biomedical Engineering.',
         stack: ['EEG DSP', 'Neural Networks', 'Analog/Digital Circuits', 'Altium Designer', 'MATLAB'],
       },
       {
@@ -667,7 +667,7 @@ export const enContent: SiteContent = {
         degree: 'Ph.D. in Biomedical Engineering',
         field: 'Bioelectrical Engineering',
         institution: 'Tarbiat Modares University, Tehran, Iran',
-        period: '2015 – 2021',
+        period: 'Sep 2015 – Jan 2021',
         thesis:
           'Introducing a Practical Beamformer Based on Delay-Multiply-and-Sum to Enhance the Contrast of the Resulting Images in Breast Confocal Microwave Imaging',
         supervisors: "Supervisor: Prof. Babak Mohammadzadeh Asl · Advisor: Dr. Declan O'Loughlin (Trinity College Dublin)",
@@ -684,7 +684,7 @@ export const enContent: SiteContent = {
         period: '2012 – 2015',
         thesis: 'Epilepsy Seizure Detection Using EEG via Multi-Layer Rough Neural Network',
         supervisors: 'Supervisor: Prof. Mohammad Teshnehlab · Advisor: Dr. Reza Jafari',
-        honors: ['Ranked #2 among M.Sc. graduates', 'Biomedical Engineering Publication Prize', 'Graduate Teaching Assistant'],
+        honors: ['Ranked #1 among M.Sc. graduates', 'Biomedical Engineering Publication Prize', 'Graduate Teaching Assistant'],
       },
       {
         degree: 'B.Sc. in Electrical Engineering',
@@ -776,8 +776,8 @@ export const enContent: SiteContent = {
       },
       {
         year: '2015',
-        title: 'Rank #2 M.Sc. Graduate & Publication Prize',
-        detail: 'K. N. Toosi University of Technology Biomedical Engineering Publication Prize.',
+        title: 'Rank #1 M.Sc. Graduate & Publication Prize',
+        detail: 'Top-ranked M.Sc. graduate & Biomedical Engineering Publication Prize, K. N. Toosi University of Technology.',
       },
       {
         year: '2011',

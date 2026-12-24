@@ -156,7 +156,7 @@ export function buildPersonNode() {
       '1st Place, National Elite Projects (2024) — AI-Assisted Medical Thermal Imaging System',
       'Selected National Top Talent, National Elite Foundation (2022)',
       'Rank #1 Ph.D. Graduate & Biomedical Engineering Publication Prize, Tarbiat Modares University (2021)',
-      'Rank #2 M.Sc. Graduate & Biomedical Engineering Publication Prize, K. N. Toosi University of Technology (2015)',
+      'Rank #1 M.Sc. Graduate & Biomedical Engineering Publication Prize, K. N. Toosi University of Technology (2015)',
       '100% Gifted-School (Tizhooshan / SAMPAD) Entrance Admission Record across 3 Consecutive Years',
       'Bronze Medal, 9th INFOMATRIX International Computer Project Competition (2011)',
       'Rank #3, ACM Programming Competition, University of Tehran (2010)',

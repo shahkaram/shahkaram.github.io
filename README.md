@@ -4,7 +4,7 @@ Official bilingual (English & Persian RTL) academic, biomedical engineering, and
 
 - **Roles**: Assistant Professor & Head of Biomedical Engineering Department (Allameh Helli Higher Education Institute) · Senior Software Developer & IT Manager (Sepehr Payesh)
 - **Specialties**: Medical Imaging (Confocal Microwave, Photoacoustic, Ultrasound, Medical Thermography), Signal Processing (Fast-DMAS `O(N²) → O(N)`, EEG/ECG), Artificial Intelligence, Scientific Software (`Python`, `C++`, `Qt/PySide`, `MATLAB`)
-- **Education**: Ph.D. in Biomedical Engineering (Rank #1, Tarbiat Modares University) · M.Sc. (Rank #2, K. N. Toosi University of Technology) · B.Sc. (University of Tehran)
+- **Education**: Ph.D. in Biomedical Engineering (Rank #1, Tarbiat Modares University, Jan 2021) · M.Sc. (Rank #1, K. N. Toosi University of Technology) · B.Sc. (University of Tehran)
 - **Author Indexing**: Also cited as *Seyyed Abbas Shah Karam*, *Abbas Shah Karam*, *S. A. Shah Karam*, and—in earlier 2015–2017 papers—under former legal surname *Seyed Abbas Seyed Shah Karam Fard* (*SeyedShah KaramFard* / *KaramFard* / سید شاه‌کرم فرد).
 
 ## Live Routes & Machine-Readable Endpoints
