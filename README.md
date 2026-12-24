@@ -1,47 +1,37 @@
-# Dr. Seyed Abbas Shah Karam — Bilingual Academic & MedTech R&D Portfolio (EN / FA)
+# Dr. Seyed Abbas Shah Karam (دکتر سید عباس شاه‌کرم)
 
-Bilingual (English & Persian RTL) academic, research, and engineering portfolio built with **Astro** and **Tailwind CSS**, automatically built and deployed via **GitHub Actions** to **GitHub Pages**.
+Official bilingual (English & Persian RTL) academic, biomedical engineering, and software R&D portfolio — hosted at **[ShahKaram.github.io](https://shahkaram.github.io/)** (Persian short domain: **[ShahKaram.ir](https://shahkaram.ir)**).
 
-## Routes
+- **Roles**: Assistant Professor & Head of Biomedical Engineering Department (Allameh Helli Higher Education Institute) · Senior Software Developer & IT Manager (Sepehr Payesh)
+- **Specialties**: Medical Imaging (Confocal Microwave, Photoacoustic, Ultrasound, Medical Thermography), Signal Processing (Fast-DMAS `O(N²) → O(N)`, EEG/ECG), Artificial Intelligence, Scientific Software (`Python`, `C++`, `Qt/PySide`, `MATLAB`)
+- **Education**: Ph.D. in Biomedical Engineering (Rank #1, Tarbiat Modares University) · M.Sc. (Rank #2, K. N. Toosi University of Technology) · B.Sc. (University of Tehran)
+- **Author Indexing**: Also cited as *Seyyed Abbas Shah Karam*, *Abbas Shah Karam*, *S. A. Shah Karam*, and—in earlier 2015–2017 papers—under former legal surname *Seyed Abbas Seyed Shah Karam Fard* (*SeyedShah KaramFard* / *KaramFard* / سید شاه‌کرم فرد).
 
-- `/` — English Portfolio (Default for international audience)
-- `/cv` — English Printable Academic & Engineering CV
-- `/fa` — Persian (RTL) Portfolio (`Vazirmatn` typography)
-- `/fa/cv` — Persian (RTL) Printable CV
+## Live Routes & Machine-Readable Endpoints
 
-## Project Architecture
+- `/` — English Academic & Engineering Portfolio
+- `/fa/` — Persian (RTL) Portfolio (`Vazirmatn` typography)
+- `/cv/` — English Printable Academic & Engineering CV
+- `/fa/cv/` — Persian (RTL) Printable CV
+- `/llms.txt` — Concise AI / LLM grounding index
+- `/llms-full.txt` — Complete plain-Markdown knowledge base for AI search & citation
+- `/profile.json` — Schema.org JSON-LD Person & ScholarlyArticle Knowledge Graph
+- `/sitemap-index.xml` & `/robots.txt` — Multi-engine SEO & AI crawler configuration
 
-```text
-├── .github/workflows/deploy.yml     # Automated CI/CD deployment to GitHub Pages
-├── public/
-│   ├── favicon.svg                  # Custom SK monogram icon
-│   └── images/portrait.jpg          # Optimized high-resolution portrait
-└── src/
-    ├── data/
-    │   ├── types.ts                 # Shared links, verified DOIs & TypeScript schema
-    │   ├── en.ts                    # Complete English CV & portfolio data
-    │   └── fa.ts                    # Complete Persian CV & portfolio data
-    ├── layouts/BaseLayout.astro     # Bilingual RTL/LTR shell, hreflang SEO, JSON-LD & Dark Mode
-    ├── components/
-    │   ├── PortfolioPage.astro      # Shared bilingual landing page template
-    │   ├── CvPage.astro             # Shared bilingual print-ready CV template
-    │   ├── BeamformingDemo.astro    # Interactive DAS vs. Fast/2-Stage DMAS comparison simulator
-    │   ├── ProjectsSection.astro    # Filterable engineering & R&D project showcase
-    │   ├── PublicationsSection.astro # Filterable publications hub with DOIs & 1-click BibTeX
-    │   └── TimelineSection.astro    # Tabbed Experience, Education, Service/Honors & References
-    └── pages/
-        ├── index.astro & cv.astro
-        ├── fa/index.astro & fa/cv.astro
-        └── robots.txt.ts
-```
+## Verified Profiles & Contact
 
-## Updating Content & Deploying
+- **Google Scholar**: https://scholar.google.com/citations?user=kyQyVE0AAAAJ&hl=en
+- **LinkedIn**: https://www.linkedin.com/in/shahkaram/
+- **Najma Academy**: https://najma-academy.ir/instructors/abbas-shahkaram/ | https://najma-academy.ir/fa/instructors/abbas-shahkaram/
+- **Email**: `shahkaram.abbas@gmail.com` | `seyyedabbasshah@modares.ac.ir`
 
-Edit `src/data/en.ts` and/or `src/data/fa.ts` (and `src/data/types.ts` for shared links), then run:
+## Updating & Deploying
 
 ```bash
 npm run build
-git add .
-git commit -m "Update bilingual CV content"
+git add -A
+git commit -m "Update portfolio content"
 git push origin main
 ```
+
+Every push to `main` automatically builds via **Astro + Tailwind CSS**, deploys to **GitHub Pages**, and notifies **IndexNow** (Bing, Copilot, ChatGPT Search, DuckDuckGo, Yandex).

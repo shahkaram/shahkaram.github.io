@@ -48,3 +48,32 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Notify IndexNow (Bing, Copilot, ChatGPT Search, DuckDuckGo, Yandex)
+        continue-on-error: true
+        env:
+          SITE_ROOT: ${{ steps.deployment.outputs.page_url }}
+          INDEXNOW_KEY: "8f3c9a4d2e7b1056a9c4e8f21d6b30a7"
+        run: |
+          sleep 15
+          BASE="${SITE_ROOT%/}"
+          HOST="${BASE#https://}"
+          PAYLOAD=$(cat <<EOF
+          {
+            "host": "${HOST}",
+            "key": "${INDEXNOW_KEY}",
+            "keyLocation": "${BASE}/${INDEXNOW_KEY}.txt",
+            "urlList": [
+              "${BASE}/",
+              "${BASE}/fa/",
+              "${BASE}/cv/",
+              "${BASE}/fa/cv/",
+              "${BASE}/llms.txt",
+              "${BASE}/llms-full.txt"
+            ]
+          }
+          EOF
+          )
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "${PAYLOAD}"

@@ -1,6 +1,14 @@
 ---
 import '../styles/global.css';
 import { sharedLinks, type SiteContent } from '../data/types';
+import {
+  buildPersonNode,
+  buildPublishedWorksNodes,
+  buildWebsiteNode,
+  personId,
+  schemaContext,
+  websiteId,
+} from '../data/schema';
 
 interface Props {
   content: SiteContent;
@@ -17,7 +25,6 @@ const description = isCvPage ? content.meta.cvDescription : content.meta.descrip
 const fontHost = ['fonts', 'googleapis', 'com'].join('.');
 const fontStaticHost = ['fonts', 'gstatic', 'com'].join('.');
 const fontsHref = `https${'://'}${fontHost}/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap`;
-const schemaContext = `https${'://'}${['schema', 'org'].join('.')}`;
 
 const normalizedPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const canonicalUrl = new URL(normalizedPath, sharedLinks.siteUrl).href;
@@ -27,164 +34,19 @@ const buildIsoDate = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
 
 const ogImagePath = isFa ? '/images/og-fa.jpg' : '/images/og-en.jpg';
 const ogImageUrl = new URL(ogImagePath, sharedLinks.siteUrl).href;
-const logoPngUrl = new URL('/android-chrome-512x512.png', sharedLinks.siteUrl).href;
-const portraitUrl = new URL(sharedLinks.avatar, sharedLinks.siteUrl).href;
 const ogImageAlt = isFa
   ? 'دکتر سید عباس شاه‌کرم — عضو هیئت علمی و مدیر گروه مهندسی پزشکی | تصویربرداری پزشکی، پردازش سیگنال و هوش مصنوعی'
   : 'Dr. Seyed Abbas Shah Karam — Assistant Professor & Head of Biomedical Engineering | Medical Imaging, Signal Processing & AI';
 
-const personId = `${sharedLinks.siteUrl}/#person`;
-const websiteId = `${sharedLinks.siteUrl}/#website`;
-
-const personAlternateNames = [
-  // English canonical, transliteration & abbreviation variants
-  'Seyed Abbas Shah Karam',
-  'Dr. Seyed Abbas Shah Karam',
-  'Seyyed Abbas Shah Karam',
-  'Dr. Seyyed Abbas Shah Karam',
-  'Seyed Abbas ShahKaram',
-  'Dr. Seyed Abbas ShahKaram',
-  'Seyyed Abbas ShahKaram',
-  'Dr. Seyyed Abbas ShahKaram',
-  'Abbas Shah Karam',
-  'Dr. Abbas Shah Karam',
-  'Abbas ShahKaram',
-  'Dr. Abbas ShahKaram',
-  'Dr. Shah Karam',
-  'Dr. ShahKaram',
-  'Shah Karam',
-  'ShahKaram',
-  'S. A. Shah Karam',
-  'S. A. S. Karam',
-  // Historical English surname variants (2015–2017 publications)
-  'Seyed Abbas Seyed Shah Karam Fard',
-  'Seyyed Abbas Seyyed Shah Karam Fard',
-  'Seyed Abbas SeyedShah KaramFard',
-  'Seyed Shah Karam Fard',
-  'Seyyed Shah Karam Fard',
-  'Shah Karam Fard',
-  'ShahKaramFard',
-  'S. SeyedShah KaramFard',
-  'S. S. KaramFard',
-  'KaramFard',
-  // Persian variants (ZWNJ, space, attached, with/without دکتر & سید)
-  'دکتر سید عباس شاه‌کرم',
-  'دکتر سید عباس شاه کرم',
-  'دکتر سیدعباس شاه‌کرم',
-  'دکتر سیدعباس شاه کرم',
-  'سید عباس شاه‌کرم',
-  'سید عباس شاه کرم',
-  'سیدعباس شاه‌کرم',
-  'سیدعباس شاه کرم',
-  'دکتر عباس شاه‌کرم',
-  'دکتر عباس شاه کرم',
-  'عباس شاه‌کرم',
-  'عباس شاه کرم',
-  'دکتر شاه‌کرم',
-  'دکتر شاه کرم',
-  'شاه‌کرم',
-  'شاه کرم',
-  // Historical Persian legal surname variants
-  'دکتر سید عباس سید شاه‌کرم فرد',
-  'سید عباس سید شاه‌کرم فرد',
-  'سید عباس سید شاه کرم فرد',
-  'سیدعباس سید شاه‌کرم فرد',
-  'سیدعباس سید شاه کرم فرد',
-  'عباس سید شاه‌کرم فرد',
-  'سید شاه‌کرم فرد',
-  'سید شاه کرم فرد',
-  'شاه‌کرم فرد',
-  'شاه کرم فرد',
-];
-
 const metaKeywords = isFa
-  ? 'دکتر سید عباس شاه‌کرم, سید عباس شاه کرم, سیدعباس شاه‌کرم, دکتر عباس شاه‌کرم, دکتر شاه‌کرم, دکتر شاه کرم, عباس شاه‌کرم, سید شاه‌کرم فرد, سید شاه کرم فرد, مهندسی پزشکی, تصویربرداری پزشکی, هوش مصنوعی, Seyed Abbas Shah Karam, Seyyed Abbas Shah Karam'
-  : 'Dr. Seyed Abbas Shah Karam, Seyyed Abbas Shah Karam, Abbas Shah Karam, ShahKaram, Seyed Shah Karam Fard, SeyedShah KaramFard, Biomedical Engineering, Medical Imaging, Confocal Microwave Imaging, Photoacoustic Imaging, DMAS Beamforming, AI, دکتر سید عباس شاه‌کرم';
+  ? 'دکتر سید عباس شاه‌کرم, سید عباس شاه کرم, سیدعباس شاه‌کرم, دکتر عباس شاه‌کرم, دکتر شاه‌کرم, دکتر شاه کرم, عباس شاه‌کرم, سید شاه‌کرم فرد, سید شاه کرم فرد, مهندسی پزشکی, تصویربرداری پزشکی, پردازش سیگنال, هوش مصنوعی, Seyed Abbas Shah Karam, Seyyed Abbas Shah Karam'
+  : 'Dr. Seyed Abbas Shah Karam, Seyyed Abbas Shah Karam, Abbas Shah Karam, ShahKaram, Seyed Shah Karam Fard, SeyedShah KaramFard, Biomedical Engineering, Medical Imaging, Signal Processing, Confocal Microwave Imaging, Photoacoustic Imaging, DMAS Beamforming, AI, دکتر سید عباس شاه‌کرم';
 
 const jsonLd = {
   '@context': schemaContext,
   '@graph': [
-    {
-      '@type': 'Person',
-      '@id': personId,
-      name: 'Dr. Seyed Abbas Shah Karam',
-      honorificPrefix: 'Dr.',
-      givenName: 'Seyed Abbas',
-      familyName: 'Shah Karam',
-      alternateName: personAlternateNames,
-      disambiguatingDescription:
-        'Biomedical Engineering Ph.D. (Tarbiat Modares University), Assistant Professor, and Senior Software & Algorithm Engineer specializing in confocal microwave, photoacoustic, and thermal medical imaging; also indexed as Seyyed Abbas Shah Karam and (in 2015–2017 papers) under former surname Seyed Shah Karam Fard / KaramFard.',
-      jobTitle: 'Assistant Professor & Head of Biomedical Engineering Department; Senior Software & Algorithm Engineer',
-      url: sharedLinks.siteUrl,
-      email: [`mailto:${sharedLinks.email}`, `mailto:${sharedLinks.academicEmail}`],
-      telephone: ['+1-508-658-2171', '+98-912-594-4388'],
-      image: {
-        '@type': 'ImageObject',
-        url: portraitUrl,
-        width: 747,
-        height: 1000,
-      },
-      sameAs: [sharedLinks.linkedin, sharedLinks.github, sharedLinks.scholar, sharedLinks.najmaEn, sharedLinks.najmaFa],
-      worksFor: [
-        { '@type': 'CollegeOrUniversity', name: 'Allameh Helli Higher Education Institute, Chalous' },
-        { '@type': 'Organization', name: 'Sepehr Payesh' },
-      ],
-      knowsAbout: [
-        'Biomedical Engineering',
-        'Medical Imaging',
-        'Confocal Microwave Imaging',
-        'Photoacoustic Imaging',
-        'Medical Thermal Imaging',
-        'Delay-Multiply-and-Sum (DMAS)',
-        'Signal Processing',
-        'Artificial Intelligence',
-        'Python',
-        'C++',
-        'Qt / PySide',
-        'MATLAB',
-      ],
-      alumniOf: [
-        { '@type': 'CollegeOrUniversity', name: 'Tarbiat Modares University' },
-        { '@type': 'CollegeOrUniversity', name: 'K. N. Toosi University of Technology' },
-        { '@type': 'CollegeOrUniversity', name: 'University of Tehran' },
-      ],
-      hasCredential: [
-        {
-          '@type': 'EducationalOccupationalCredential',
-          credentialCategory: 'degree',
-          name: 'Ph.D. in Biomedical Engineering (Bioelectric)',
-          recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Tarbiat Modares University' },
-        },
-        {
-          '@type': 'EducationalOccupationalCredential',
-          credentialCategory: 'degree',
-          name: 'M.Sc. in Biomedical Engineering (Bioelectric)',
-          recognizedBy: { '@type': 'CollegeOrUniversity', name: 'K. N. Toosi University of Technology' },
-        },
-        {
-          '@type': 'EducationalOccupationalCredential',
-          credentialCategory: 'degree',
-          name: 'B.Sc. in Electrical Engineering',
-          recognizedBy: { '@type': 'CollegeOrUniversity', name: 'University of Tehran' },
-        },
-      ],
-      knowsLanguage: ['Persian', 'English'],
-    },
-    {
-      '@type': 'WebSite',
-      '@id': websiteId,
-      url: sharedLinks.siteUrl,
-      name: 'Dr. Seyed Abbas Shah Karam',
-      alternateName: ['ShahKaram.ir', 'ShahKaram.github.io', 'دکتر سید عباس شاه‌کرم', 'دکتر شاه‌کرم'],
-      inLanguage: ['en', 'fa'],
-      publisher: { '@id': personId },
-      image: {
-        '@type': 'ImageObject',
-        url: logoPngUrl,
-        width: 512,
-        height: 512,
-      },
-    },
+    buildPersonNode(),
+    buildWebsiteNode(),
     {
       '@type': isCvPage ? 'WebPage' : 'ProfilePage',
       '@id': `${canonicalUrl}#webpage`,
@@ -203,6 +65,7 @@ const jsonLd = {
         height: 630,
       },
     },
+    ...buildPublishedWorksNodes(),
   ],
 };
 
@@ -245,6 +108,20 @@ const langSwitchHref = isCvPage ? content.nav.switchCvLangHref : content.nav.swi
     <link rel="alternate" hreflang="en" href={enAltUrl} />
     <link rel="alternate" hreflang="fa" href={faAltUrl} />
     <link rel="alternate" hreflang="x-default" href={enAltUrl} />
+
+    <!-- AI / LLM & Machine-Readable Discovery -->
+    <link rel="alternate" type="text/plain" title="LLMs.txt — AI Concise Profile" href="/llms.txt" />
+    <link rel="alternate" type="text/plain" title="LLMs-Full.txt — Complete AI Knowledge Base" href="/llms-full.txt" />
+    <link rel="alternate" type="application/ld+json" title="Schema.org Person Knowledge Graph" href="/profile.json" />
+
+    <!-- Verified Cross-Platform Identity (IndieWeb rel=me) -->
+    <link rel="me" href={sharedLinks.linkedin} />
+    <link rel="me" href={sharedLinks.github} />
+    <link rel="me" href={sharedLinks.scholar} />
+    <link rel="me" href={sharedLinks.najmaEn} />
+    <link rel="me" href={sharedLinks.najmaFa} />
+    <link rel="me" href={`mailto:${sharedLinks.email}`} />
+    <link rel="me" href={`mailto:${sharedLinks.academicEmail}`} />
 
     <!-- Open Graph & Social Preview -->
     <meta property="og:type" content={isCvPage ? 'website' : 'profile'} />
