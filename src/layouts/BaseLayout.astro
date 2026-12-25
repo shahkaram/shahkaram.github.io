@@ -289,6 +289,7 @@ const langSwitchHref = isCvPage ? content.nav.switchCvLangHref : content.nav.swi
           <a href={sharedLinks.orcid} target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400">ORCID</a>
           <a href={sharedLinks.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400">LinkedIn</a>
           <a href={sharedLinks.github} target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400">GitHub</a>
+          <a href={isFa ? sharedLinks.najmaFa : sharedLinks.najmaEn} target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400">{isFa ? 'آکادمی نجما' : 'Najma Academy'}</a>
           <a href={cvHref} class="hover:text-sky-600 dark:hover:text-sky-400">{content.footer.cvLinkLabel}</a>
           <a href={langSwitchHref} class="font-bold text-teal-700 hover:underline dark:text-teal-400">{content.nav.switchLangLabel}</a>
         </div>

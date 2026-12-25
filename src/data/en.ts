@@ -660,6 +660,8 @@ export const enContent: SiteContent = {
         categoryLabel: 'Education',
         summary:
           'Nineteen years of instruction in mathematics, physics, analytical reasoning, programming (Python, C++), introductory AI, and practical electronics—achieving a 100% gifted-school (Tizhooshan/SAMPAD) entrance admission rate among personally prepared students across three consecutive years.',
+        url: sharedLinks.najmaEn,
+        urlLabel: 'Najma Academy Instructor Profile',
       },
     ],
     education: [

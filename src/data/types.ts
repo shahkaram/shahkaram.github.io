@@ -64,6 +64,8 @@ export interface ExperienceItem {
   period: string;
   categoryLabel: string;
   summary: string;
+  url?: string;
+  urlLabel?: string;
 }
 
 export interface EducationItem {
